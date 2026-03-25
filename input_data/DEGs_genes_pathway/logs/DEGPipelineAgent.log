@@ -1,0 +1,48 @@
+2026-03-24 20:19:18,846 - DEGPipelineAgent - INFO - 🔧 Initialized 7 tools
+2026-03-24 20:19:18,846 - DEGPipelineAgent - INFO - 🤖 DEGPipelineAgent initialized successfully
+2026-03-24 20:19:18,848 - DEGPipelineAgent - INFO - 🚀 Starting DEG Pipeline execution
+2026-03-24 20:19:18,849 - DEGPipelineAgent - INFO - 🔍 Scanning analysis transcriptome directory: /home/msq/workdir/UW/ayassbs/software/backend/agenticaib/media/agentic_uploads/4370a736-48b4-4a36-a647-62d126c68e6d/17d95713-4943-4f49-b20e-e803ff83c912
+2026-03-24 20:19:18,849 - DEGPipelineAgent - INFO - 📁 Scanning directory: /home/msq/workdir/UW/ayassbs/software/backend/agenticaib/media/agentic_uploads/4370a736-48b4-4a36-a647-62d126c68e6d/17d95713-4943-4f49-b20e-e803ff83c912
+2026-03-24 20:19:18,852 - DEGPipelineAgent - INFO - ✅ Found dataset: 17d95713-4943-4f49-b20e-e803ff83c912
+2026-03-24 20:19:18,852 - DEGPipelineAgent - INFO - 📦 Found 1 dataset pairs from 1 directories
+2026-03-24 20:19:18,852 - DEGPipelineAgent - INFO - ⏱️  DatasetDetector execution time: 0.00s
+2026-03-24 20:19:18,852 - DEGPipelineAgent - INFO - ✅ execute completed successfully
+2026-03-24 20:19:18,853 - DEGPipelineAgent - INFO - 📊 Found 1 analysis transcriptome datasets
+2026-03-24 20:19:18,853 - DEGPipelineAgent - INFO - 📦 Total datasets detected: 1
+2026-03-24 20:19:18,853 - DEGPipelineAgent - INFO - 🧠 Ranking 1 datasets for optimal selection...
+2026-03-24 20:19:18,853 - DEGPipelineAgent - INFO - 🎯 Ranked 1 datasets:
+2026-03-24 20:19:18,853 - DEGPipelineAgent - INFO -   1. 17d95713-4943-4f49-b20e-e803ff83c912 (score: 40.0) - counts_file_exists, large_counts_file(10.8MB), metadata_file_exists
+2026-03-24 20:19:18,853 - DEGPipelineAgent - INFO - 🎯 Attempt 1/1: 17d95713-4943-4f49-b20e-e803ff83c912 (score: 40.0, reasons: counts_file_exists, large_counts_file(10.8MB), metadata_file_exists)
+2026-03-24 20:19:24,508 - DEGPipelineAgent - INFO - ✅ Saved processed files to /home/msq/workdir/UW/ayassbs/software/backend/agenticaib/agentic_ai_wf/shared/deg_data/systemic_lupus_erythematosus/17d95713-4943-4f49-b20e-e803ff83c912/17d95713-4943-4f49-b20e-e803ff83c912/prep (120 samples) using 'sample_id' as sample identifier
+2026-03-24 20:19:24,508 - DEGPipelineAgent - INFO - ⏱️  MetadataExtractor execution time: 5.65s
+2026-03-24 20:19:24,508 - DEGPipelineAgent - INFO - ✅ execute completed successfully
+2026-03-24 20:19:24,661 - DEGPipelineAgent - INFO - ✅ Sample alignment validated: 120 common samples (counts: 120, metadata: 120)
+2026-03-24 20:19:24,863 - DEGPipelineAgent - INFO - 📊 Loaded counts: 24833 genes × 120 samples
+2026-03-24 20:19:24,865 - DEGPipelineAgent - INFO - 📋 Loaded metadata: 120 samples
+2026-03-24 20:19:24,872 - DEGPipelineAgent - INFO - ✅ Aligned 120 common samples
+2026-03-24 20:19:24,936 - DEGPipelineAgent - INFO - 🔍 Selected tool: deseq2
+2026-03-24 20:19:24,936 - DEGPipelineAgent - INFO - 🧬 Running DESeq2 with 2 conditions, reference: Control
+2026-03-24 20:21:17,896 - DEGPipelineAgent - INFO - 📊 Running comparison: Disease vs Control
+2026-03-24 20:21:22,103 - DEGPipelineAgent - INFO - ✅ DESeq2 completed: 24833 results
+2026-03-24 20:21:22,110 - DEGPipelineAgent - INFO - ✅ Gene IDs appear to be symbols already, skipping mapping
+2026-03-24 20:21:22,425 - DEGPipelineAgent - INFO - 💾 Saved results to /home/msq/workdir/UW/ayassbs/software/backend/agenticaib/agentic_ai_wf/shared/deg_data/systemic_lupus_erythematosus/17d95713-4943-4f49-b20e-e803ff83c912/17d95713-4943-4f49-b20e-e803ff83c912/17d95713-4943-4f49-b20e-e803ff83c912_DEGs.csv
+2026-03-24 20:21:22,426 - DEGPipelineAgent - INFO - ✅ DESEQ2 analysis completed: 8423 significant genes
+2026-03-24 20:21:22,427 - DEGPipelineAgent - INFO - ⏱️  DEGAnalyzer execution time: 117.76s
+2026-03-24 20:21:22,427 - DEGPipelineAgent - INFO - ✅ execute completed successfully
+2026-03-24 20:21:22,482 - DEGPipelineAgent - INFO - 📊 Loaded DEG data: 24833 genes
+2026-03-24 20:21:22,638 - DEGPipelineAgent - INFO - 📊 Loaded expression data: (24833, 120)
+2026-03-24 20:21:22,639 - DEGPipelineAgent - INFO - 📋 Loaded metadata: 120 samples
+2026-03-24 20:21:22,640 - DEGPipelineAgent - INFO - 📈 Generating significant genes plot...
+2026-03-24 20:21:22,999 - DEGPipelineAgent - INFO - 📈 Generating Venn diagram...
+2026-03-24 20:21:23,192 - DEGPipelineAgent - INFO - 📈 Generating upset plot...
+2026-03-24 20:21:23,484 - DEGPipelineAgent - INFO - 📈 Generating volcano plot...
+2026-03-24 20:21:25,487 - DEGPipelineAgent - INFO - 📈 Generating MA plot...
+2026-03-24 20:21:26,176 - DEGPipelineAgent - INFO - 📈 Generating genes scatter plot...
+2026-03-24 20:21:27,173 - DEGPipelineAgent - INFO - 📈 Generating heatmap...
+2026-03-24 20:21:31,827 - DEGPipelineAgent - INFO - ✅ Generated 7 plots in /home/msq/workdir/UW/ayassbs/software/backend/agenticaib/agentic_ai_wf/shared/deg_data/systemic_lupus_erythematosus/17d95713-4943-4f49-b20e-e803ff83c912/17d95713-4943-4f49-b20e-e803ff83c912/plots
+2026-03-24 20:21:31,829 - DEGPipelineAgent - INFO - ⏱️  DEGPlotter execution time: 9.40s
+2026-03-24 20:21:31,829 - DEGPipelineAgent - INFO - ✅ execute completed successfully
+2026-03-24 20:21:31,829 - DEGPipelineAgent - INFO - ✅ Generated 7 plots
+2026-03-24 20:21:31,832 - DEGPipelineAgent - INFO - ✅ Successfully processed 17d95713-4943-4f49-b20e-e803ff83c912 on attempt 1. Skipping remaining 0 datasets.
+2026-03-24 20:21:31,832 - DEGPipelineAgent - INFO - ✅ Agentic processing complete: Selected best dataset (17d95713-4943-4f49-b20e-e803ff83c912) after 1 attempt(s). Total datasets available: 1
+2026-03-24 20:21:31,832 - DEGPipelineAgent - INFO - ✅ Pipeline completed successfully in 132.98s

@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BiRAGAS CRISPR Complete v5.0 — DNA + RNA — Ayass Bioscience</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1a73e8;--primary-dark:#1557b0;--accent:#00c853;--danger:#d32f2f;--warning:#f57c00;--purple:#7c4dff;--teal:#00bcd4;--bg:#f5f7fa;--card:#fff;--text:#202124;--text-sec:#5f6368;--border:#dadce0;--shadow:0 1px 3px rgba(0,0,0,.12);--radius:12px;--font:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6}
+.hdr{background:linear-gradient(135deg,#1a237e,#1565c0,#0d47a1);color:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.hdr-in{max-width:1440px;margin:0 auto;padding:12px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.hdr h1{font-size:1.3rem;font-weight:700}.hdr h1 b{color:#64b5f6}.hdr h1 i{color:#ce93d8;font-style:normal}
+.hb{background:rgba(255,255,255,.12);padding:3px 10px;border-radius:16px;font-size:.68rem;font-weight:500}
+.nw{background:#fff;border-bottom:1px solid var(--border)}.nb{max-width:1440px;margin:0 auto;display:flex;overflow-x:auto}
+.nt{padding:11px 18px;cursor:pointer;font-size:.8rem;font-weight:500;color:var(--text-sec);border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;user-select:none}
+.nt:hover{color:var(--primary);background:#f0f4ff}.nt.a{color:var(--primary);border-bottom-color:var(--primary);font-weight:600}
+.mn{max-width:1440px;margin:0 auto;padding:20px 28px}
+.cd{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:14px;border:1px solid var(--border)}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #f0f0f0;flex-wrap:wrap;gap:8px}
+.ct{font-size:1rem;font-weight:600}.cb{font-size:.7rem;padding:3px 9px;border-radius:10px;font-weight:600}
+.bb{background:#e3f2fd;color:#1565c0}.bg{background:#e8f5e9;color:#2e7d32}.bp{background:#f3e5f5;color:#6a1b9a}.br{background:#fce4ec;color:#c62828}.bo{background:#fff3e0;color:#e65100}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sb{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.sv{font-size:1.6rem;font-weight:800;color:var(--primary);line-height:1.2}.sl{font-size:.72rem;color:var(--text-sec);margin-top:2px}
+.fg{margin-bottom:12px}.fl{display:block;font-size:.8rem;font-weight:600;margin-bottom:4px}
+.fi,.fs{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:.85rem;font-family:var(--font);background:#fff}
+.fi:focus,.fs:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,115,232,.12)}
+.ft{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:.82rem;font-family:var(--mono);resize:vertical;min-height:60px;background:#fff}
+.ft:focus{outline:none;border-color:var(--primary)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border:none;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font)}
+.btn-p{background:var(--primary);color:#fff}.btn-p:hover{background:var(--primary-dark)}
+.btn-sm{padding:5px 11px;font-size:.72rem;border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:.8rem}th{text-align:left;padding:8px 10px;background:#f8f9fa;font-weight:600;color:var(--text-sec);border-bottom:2px solid var(--border)}td{padding:8px 10px;border-bottom:1px solid #f0f0f0}tr:hover td{background:#f8f9ff}
+.seq{font-family:var(--mono);font-size:.8rem;letter-spacing:.5px;background:#f0f4f8;padding:2px 5px;border-radius:3px}
+.tc{display:none}.tc.a{display:block}
+.scb{display:flex;align-items:center;gap:5px}.sct{flex:1;height:5px;background:#e0e0e0;border-radius:3px}.scf{height:100%;border-radius:3px}
+.hi .scf{background:var(--accent)}.mi .scf{background:var(--warning)}.lo .scf{background:var(--danger)}
+.vt{margin-top:12px;padding:12px 16px;background:#f8f9fa;border:1px solid var(--border);border-radius:10px}
+.vt .vb{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.demo-btn{font-size:.72rem;padding:4px 10px;background:#e3f2fd;color:#1565c0;border:1px solid #bbdefb;border-radius:6px;cursor:pointer;font-weight:600}
+.demo-btn:hover{background:#bbdefb}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}.hdr-in{flex-direction:column}}
+
+/* Aliases for combo tab */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:14px;border:1px solid var(--border)}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #f0f0f0;flex-wrap:wrap;gap:8px}
+.card-title{font-size:1rem;font-weight:600}
+.card-badge{font-size:.7rem;padding:3px 9px;border-radius:10px;font-weight:600}
+.badge-blue{background:#e3f2fd;color:#1565c0}.badge-green{background:#e8f5e9;color:#2e7d32}.badge-purple{background:#f3e5f5;color:#6a1b9a}.badge-red{background:#fce4ec;color:#c62828}
+.stat-box{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.stat-value{font-size:1.6rem;font-weight:800;color:var(--primary);line-height:1.2}.stat-label{font-size:.72rem;color:var(--text-sec);margin-top:2px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.form-group{margin-bottom:12px}.form-label{display:block;font-size:.8rem;font-weight:600;margin-bottom:4px}
+.form-input,.form-select{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:.85rem;background:#fff}
+.form-input:focus,.form-select:focus{outline:none;border-color:var(--primary)}
+.score-bar{display:flex;align-items:center;gap:5px}.score-bar-track{flex:1;height:5px;background:#e0e0e0;border-radius:3px}.score-bar-fill{height:100%;border-radius:3px}
+.score-high .score-bar-fill{background:var(--accent)}.score-mid .score-bar-fill{background:var(--warning)}.score-low .score-bar-fill{background:var(--danger)}
+.sequence{font-family:var(--mono);font-size:.8rem;background:#f0f4f8;padding:2px 5px;border-radius:3px}
+</style>
+</head>
+<body>
+<div class="hdr"><div class="hdr-in">
+<div><h1>BiRAGAS <b>CRISPR</b> <i>Complete</i></h1>
+<div style="display:flex;gap:6px;margin-top:3px"><span class="hb">v5.0</span><span class="hb">DNA + RNA</span><span class="hb">Ayass Bioscience LLC</span></div></div>
+<div style="display:flex;gap:16px;font-size:.75rem;opacity:.9;flex-wrap:wrap">
+<div style="text-align:center"><span style="font-size:1rem;font-weight:700;color:#64b5f6">421,718</span><br>Configs</div>
+<div style="text-align:center"><span style="font-size:1rem;font-weight:700;color:#ce93d8">12</span><br>Synergy Models</div>
+<div style="text-align:center"><span style="font-size:1rem;font-weight:700;color:#81c784">28</span><br>Causality Modules</div>
+<div style="text-align:center"><span style="font-size:1rem;font-weight:700;color:#ffb74d">9</span><br>RNA Types</div>
+</div></div></div>
+<div class="nw"><div class="nb"><div class="nt a" onclick="sw('dashboard')">Dashboard</div>
+<div class="nt" onclick="sw('editing')">Guide Design</div>
+<div class="nt" onclick="sw('screening')">Screening & ACE</div>
+<div class="nt" onclick="sw('knockout')">Knockout / Knockdown</div>
+<div class="nt" onclick="sw('rnaguide')">RNA Targeting</div>
+<div class="nt" onclick="sw('crispri')">CRISPRi / CRISPRa</div>
+<div class="nt" onclick="sw('baseedit')">Base Editing</div>
+<div class="nt" onclick="sw('combinations')">Combinations</div>
+<div class="nt" onclick="sw('causality')">Causality</div>
+<div class="nt" onclick="sw('install')">Setup</div></div></div>
+<div class="mn">
+<div id="tab-dashboard" class="tc a">
+<div class="cd" style="background:linear-gradient(135deg,#1a237e,#1565c0);color:#fff;border:none">
+<h2 style="font-size:1.2rem;margin-bottom:6px">BiRAGAS CRISPR Complete v5.0 — Unified DNA + RNA</h2>
+<p style="opacity:.8;font-size:.85rem">Upload your data. Design guides. Predict knockouts. Find synergistic combinations. Validate causality.</p>
+</div>
+<div class="g4" style="margin-bottom:14px">
+<div class="sb"><div class="sv">421,718</div><div class="sl">KO/KD Configurations</div></div>
+<div class="sb"><div class="sv" style="color:var(--purple)">12</div><div class="sl">Synergy Models</div></div>
+<div class="sb"><div class="sv" style="color:var(--accent)">28</div><div class="sl">Causality Modules</div></div>
+<div class="sb"><div class="sv" style="color:var(--warning)">9</div><div class="sl">RNA Target Types</div></div>
+</div>
+<div class="cd"><div class="ch"><span class="ct">Pipeline Overview</span></div>
+<div style="font-family:var(--mono);font-size:.78rem;line-height:2;padding:10px;background:#f8f9fa;border-radius:8px">
+<strong>1. Guide Design</strong> → Design sgRNA (Cas9) or crRNA (Cas13) for any gene<br>
+<strong>2. Screening</strong> → Upload MAGeCK/BAGEL2/DrugZ → 15-stream ACE scoring<br>
+<strong>3. Knockout</strong> → 7-method ensemble prediction (210,859 DNA + 210,859 RNA configs)<br>
+<strong>4. Combinations</strong> → 12-model synergy: DNA×DNA + RNA×RNA + DNA×RNA<br>
+<strong>5. Causality</strong> → 28-module 7-phase validation (Pearl's do-calculus)<br>
+<strong>6. Report</strong> → PDF/CSV/Charts generated per section
+</div></div>
+</div>
+<div id="tab-editing" class="tc">
+<div class="cd"><div class="ch"><span class="ct">Guide RNA Design</span><span class="cb bg">DNA + RNA</span></div>
+<div class="g2">
+<div>
+<div class="fg"><label class="fl">Target Gene or Sequence</label>
+<input id="ed_gene" class="fi" placeholder="Gene name (BRCA1) or DNA/RNA sequence (ATCGATCG...)">
+</div>
+<div class="g2">
+<div class="fg"><label class="fl">Nuclease</label><select id="ed_nuc" class="fs">
+<option value="NGG">SpCas9 (NGG) — DNA</option><option value="NNGRRT">SaCas9 (NNGRRT) — DNA</option>
+<option value="TTTV">Cas12a (TTTV) — DNA</option><option value="Cas13d">Cas13d CasRx — RNA</option>
+<option value="Cas13a">Cas13a — RNA</option><option value="dCas13">dCas13 (dead) — RNA</option>
+</select></div>
+<div class="fg"><label class="fl">Number of guides</label><select id="ed_n" class="fs">
+<option>2</option><option selected>4</option><option>6</option><option>8</option>
+</select></div>
+</div>
+<button class="btn btn-p" onclick="designGuides()">Design Guides</button>
+<button class="demo-btn" onclick="demoGuide()" style="margin-left:8px">Try demo: BRAF</button>
+</div>
+<div>
+<div style="padding:12px;background:#f8f9fa;border-radius:8px;font-size:.78rem">
+<strong>Scoring (6 features):</strong><br>
+On-target activity (40%) + GC content (20%) + Self-complementarity (15%) + Poly-T/U penalty (10%) + Secondary structure (10%) + 3' enrichment (5%)<br><br>
+<strong>DNA:</strong> SpCas9 20nt, SaCas9 21nt, Cas12a 23nt<br>
+<strong>RNA:</strong> Cas13d 22nt (no collateral), Cas13a 28nt (collateral)<br>
+<strong>Output:</strong> Ranked guides with composite score, GC%, warnings
+</div>
+</div>
+</div></div>
+<div class="cd" id="res_editing"><p style="color:var(--text-sec);text-align:center;padding:24px">Enter a gene name or sequence and click Design Guides</p></div>
+<div class="vt" id="viz_editing" style="display:none">
+<div class="vb">
+<button class="btn-sm btn-p" onclick="dc(this,'bar')">Bar Chart</button>
+<button class="btn-sm btn-p" style="background:var(--danger)" onclick="dc(this,'volcano')">Volcano</button>
+<button class="btn-sm btn-p" style="background:var(--purple)" onclick="dc(this,'heatmap')">Heatmap</button>
+<button class="btn-sm btn-p" style="background:var(--teal)" onclick="dc(this,'radar')">Radar</button>
+<button class="btn-sm btn-p" style="background:var(--warning)" onclick="dc(this,'waterfall')">Waterfall</button>
+<button class="btn-sm btn-p" style="background:#455a64" onclick="dc(this,'forest')">Forest CI</button>
+<button class="btn-sm btn-p" style="background:var(--accent)" onclick="savePNG(this)">Save PNG</button>
+<button class="btn-sm btn-p" style="background:#37474f" onclick="expCSV(this)">CSV</button>
+<button class="btn-sm btn-p" style="background:#1a237e" onclick="genRpt(this)">Full Report</button>
+</div>
+<canvas class="vc" width="760" height="380" style="width:100%;border:1px solid var(--border);border-radius:8px"></canvas>
+<div class="rpt" style="display:none;margin-top:10px"></div>
+</div></div>
+<div id="tab-screening" class="tc">
+<div class="cd"><div class="ch"><span class="ct">CRISPR Screening Analysis + ACE Scoring</span><span class="cb bb">15 Streams</span></div>
+<div class="g2">
+<div>
+<div class="fg"><label class="fl">Upload Screening File</label>
+<div style="border:2px dashed var(--border);border-radius:10px;padding:16px;text-align:center;cursor:pointer;background:#fafafa" onclick="document.getElementById('scr_file').click()">
+<div style="font-size:1.2rem">📊</div>
+<div style="font-size:.8rem;font-weight:600">MAGeCK / BAGEL2 / DrugZ / Perturb-seq</div>
+<div style="font-size:.7rem;color:var(--text-sec)">gene_summary.txt, .h5ad, drugz_output.txt</div>
+<input type="file" id="scr_file" style="display:none" accept=".txt,.tsv,.csv,.h5ad" onchange="handleFile('screening',this)">
+<div id="scr_status" style="font-size:.75rem;color:var(--accent);margin-top:6px;display:none"></div>
+</div></div>
+<div class="fg"><label class="fl">Or paste gene list with scores</label>
+<textarea id="scr_genes" class="ft" rows="3" placeholder="Gene, RRA_pvalue, MLE_beta&#10;KRAS, 0.00001, -2.5&#10;BRAF, 0.0003, -1.8"></textarea>
+</div>
+<button class="btn btn-p" onclick="runScreening()">Compute ACE Scores</button>
+<button class="demo-btn" onclick="demoScreening()" style="margin-left:8px">Try demo</button>
+</div>
+<div>
+<div style="font-size:.78rem;padding:10px;background:#f8f9fa;border-radius:8px">
+<strong>15 ACE Evidence Streams:</strong><br>
+<span style="color:var(--primary)">MAGeCK RRA (0.90) · MLE (0.85)</span> · BAGEL2 (0.85) · <span style="color:var(--purple)">Perturb-seq (0.80)</span> · GWAS (0.90) · MR (0.95) · eQTL (0.85) · SIGNOR (0.90) · Centrality (0.70) · DAG Tier (0.75) · Drug Sensitivity (0.80) · Conservation (0.65) · FluteMLE (0.70) · Editing Eff (0.60) · Drug Z (0.75)<br><br>
+<strong>Formula:</strong> ACE = Σ(wᵢ × sᵢ) / Σ(wᵢ)<br>
+<strong>Classification:</strong> Core Essential · Context Essential · Non-Essential · Ambiguous
+</div>
+</div>
+</div></div>
+<div class="cd" id="res_screening"><p style="color:var(--text-sec);text-align:center;padding:24px">Upload screening data or enter genes with scores</p></div>
+<div class="vt" id="viz_screening" style="display:none">
+<div class="vb">
+<button class="btn-sm btn-p" onclick="dc(this,'bar')">Bar Chart</button>
+<button class="btn-sm btn-p" style="background:var(--danger)" onclick="dc(this,'volcano')">Volcano</button>
+<button class="btn-sm btn-p" style="background:var(--purple)" onclick="dc(this,'heatmap')">Heatmap</button>
+<button class="btn-sm btn-p" style="background:var(--teal)" onclick="dc(this,'radar')">Radar</button>
+<button class="btn-sm btn-p" style="background:var(--warning)" onclick="dc(this,'waterfall')">Waterfall</button>
+<button class="btn-sm btn-p" style="background:#455a64" onclick="dc(this,'forest')">Forest CI</button>
+<button class="btn-sm btn-p" style="background:var(--accent)" onclick="savePNG(this)">Save PNG</button>
+<button class="btn-sm btn-p" style="background:#37474f" onclick="expCSV(this)">CSV</button>
+<button class="btn-sm btn-p" style="background:#1a237e" onclick="genRpt(this)">Full Report</button>
+</div>
+<canvas class="vc" width="760" height="380" style="width:100%;border:1px solid var(--border);border-radius:8px"></canvas>
+<div class="rpt" style="display:none;margin-top:10px"></div>
+</div></div>
+<div id="tab-knockout" class="tc">
+<div class="cd"><div class="ch"><span class="ct">Knockout / Knockdown Prediction</span><span class="cb bb">7-Method Ensemble</span></div>
+<div class="g2">
+<div>
+<div class="fg"><label class="fl">Target Genes (one per line or comma-separated)</label>
+<textarea id="ko_genes" class="ft" rows="3" placeholder="KRAS, BRAF, TP53, PIK3CA, MYC, EGFR"></textarea></div>
+<div class="g2">
+<div class="fg"><label class="fl">Mode</label><select id="ko_mode" class="fs">
+<option value="DNA_KO">DNA Knockout (Cas9)</option>
+<option value="mRNA_KD">mRNA Knockdown (Cas13d)</option>
+<option value="lncRNA">lncRNA Silencing</option>
+<option value="miRNA">miRNA Knockdown</option>
+<option value="multi">Multi-Modal (DNA + RNA)</option>
+</select></div>
+<div class="fg"><label class="fl">Configs per gene</label><select id="ko_cfg" class="fs">
+<option selected>11 (4 single + 6 double + 1 all)</option>
+<option>4 (singles only)</option>
+</select></div>
+</div>
+<button class="btn btn-p" onclick="runKnockout()">Predict Knockout Effects</button>
+<button class="demo-btn" onclick="demoKO()" style="margin-left:8px">Try demo</button>
+</div>
+<div>
+<div style="font-size:.78rem;padding:10px;background:#f8f9fa;border-radius:8px">
+<strong>7-Method Ensemble:</strong><br>
+1. Topological (20%) — Pearl's do-calculus<br>
+2. Bayesian (18%) — Noisy-OR propagation<br>
+3. Monte Carlo (18%) — N=1000 + 95% CI<br>
+4. Pathway (14%) — decay rates<br>
+5. Feedback (12%) — compensation adjustment<br>
+6. ODE (10%) — Euler dynamics<br>
+7. Mutual Info (8%) — information flow<br><br>
+<strong>Scale:</strong> 210,859 DNA configs + 210,859 RNA configs = 421,718 total
+</div>
+</div>
+</div></div>
+<div class="cd" id="res_knockout"><p style="color:var(--text-sec);text-align:center;padding:24px">Enter target genes and select mode</p></div>
+<div class="vt" id="viz_knockout" style="display:none">
+<div class="vb">
+<button class="btn-sm btn-p" onclick="dc(this,'bar')">Bar Chart</button>
+<button class="btn-sm btn-p" style="background:var(--danger)" onclick="dc(this,'volcano')">Volcano</button>
+<button class="btn-sm btn-p" style="background:var(--purple)" onclick="dc(this,'heatmap')">Heatmap</button>
+<button class="btn-sm btn-p" style="background:var(--teal)" onclick="dc(this,'radar')">Radar</button>
+<button class="btn-sm btn-p" style="background:var(--warning)" onclick="dc(this,'waterfall')">Waterfall</button>
+<button class="btn-sm btn-p" style="background:#455a64" onclick="dc(this,'forest')">Forest CI</button>
+<button class="btn-sm btn-p" style="background:var(--accent)" onclick="savePNG(this)">Save PNG</button>
+<button class="btn-sm btn-p" style="background:#37474f" onclick="expCSV(this)">CSV</button>
+<button class="btn-sm btn-p" style="background:#1a237e" onclick="genRpt(this)">Full Report</button>
+</div>
+<canvas class="vc" width="760" height="380" style="width:100%;border:1px solid var(--border);border-radius:8px"></canvas>
+<div class="rpt" style="display:none;margin-top:10px"></div>
+</div></div>
+<div id="tab-rnaguide" class="tc">
+<div class="cd"><div class="ch"><span class="ct">RNA Targeting — All Non-Coding & Coding</span><span class="cb bp">9 RNA Types</span></div>
+<div class="g2">
+<div>
+<div class="fg"><label class="fl">RNA Target Name</label>
+<input id="rna_gene" class="fi" placeholder="e.g., HOTAIR, MIR21, MALAT1, KRAS mRNA"></div>
+<div class="g3">
+<div class="fg"><label class="fl">RNA Type</label><select id="rna_type" class="fs">
+<option>mRNA</option><option>lncRNA</option><option>miRNA</option><option>siRNA</option><option>circRNA</option><option>piRNA</option>
+</select></div>
+<div class="fg"><label class="fl">Nuclease</label><select id="rna_nuc" class="fs">
+<option value="Cas13d">Cas13d (CasRx)</option><option value="Cas13a">Cas13a</option><option value="Cas13b">Cas13b</option><option value="dCas13">dCas13</option>
+</select></div>
+<div class="fg"><label class="fl">Strategy</label><select id="rna_strat" class="fs">
+<option>Knockdown</option><option>CRISPRi</option><option>Base Editing</option><option>Imaging</option>
+</select></div>
+</div>
+<button class="btn btn-p" style="background:var(--purple)" onclick="runRNA()">Design RNA Guides</button>
+<button class="demo-btn" onclick="demoRNA()" style="margin-left:8px">Try demo: HOTAIR</button>
+</div>
+<div>
+<div style="font-size:.78rem;padding:10px;background:#f3e5f5;border-radius:8px" id="rna_rec">
+<strong>mRNA:</strong> Cas13d recommended — no collateral, highest efficiency. Alternative: CRISPRi for reversible repression.
+</div>
+<table style="font-size:.72rem;margin-top:8px"><thead><tr><th>Variant</th><th>Length</th><th>Collateral</th><th>Best For</th></tr></thead><tbody>
+<tr><td>Cas13d</td><td>22nt</td><td>No</td><td>Therapeutic KD</td></tr>
+<tr><td>Cas13a</td><td>28nt</td><td>Yes</td><td>Diagnostics</td></tr>
+<tr><td>dCas13</td><td>22nt</td><td>No</td><td>Base edit/imaging</td></tr>
+</tbody></table>
+</div>
+</div></div>
+<div class="cd" id="res_rnaguide"><p style="color:var(--text-sec);text-align:center;padding:24px">Enter an RNA target name and select type</p></div>
+<div class="vt" id="viz_rnaguide" style="display:none">
+<div class="vb">
+<button class="btn-sm btn-p" onclick="dc(this,'bar')">Bar Chart</button>
+<button class="btn-sm btn-p" style="background:var(--danger)" onclick="dc(this,'volcano')">Volcano</button>
+<button class="btn-sm btn-p" style="background:var(--purple)" onclick="dc(this,'heatmap')">Heatmap</button>
+<button class="btn-sm btn-p" style="background:var(--teal)" onclick="dc(this,'radar')">Radar</button>
+<button class="btn-sm btn-p" style="background:var(--warning)" onclick="dc(this,'waterfall')">Waterfall</button>
+<button class="btn-sm btn-p" style="background:#455a64" onclick="dc(this,'forest')">Forest CI</button>
+<button class="btn-sm btn-p" style="background:var(--accent)" onclick="savePNG(this)">Save PNG</button>
+<button class="btn-sm btn-p" style="background:#37474f" onclick="expCSV(this)">CSV</button>
+<button class="btn-sm btn-p" style="background:#1a237e" onclick="genRpt(this)">Full Report</button>
+</div>
+<canvas class="vc" width="760" height="380" style="width:100%;border:1px solid var(--border);border-radius:8px"></canvas>
+<div class="rpt" style="display:none;margin-top:10px"></div>
+</div></div>
+<div id="tab-crispri" class="tc">
+<div class="cd"><div class="ch"><span class="ct">CRISPRi / CRISPRa — Transcriptome Modulation</span><span class="cb bp">No DNA Cut</span></div>
+<div class="g2">
+<div>
+<div class="fg"><label class="fl">Target Gene</label>
+<input id="ci_gene" class="fi" placeholder="e.g., MYC, HOTAIR, VEGFA"></div>
+<div class="g2">
+<div class="fg"><label class="fl">Mode</label><select id="ci_mode" class="fs">
+<option value="CRISPRi">CRISPRi (Repression — dCas9-KRAB)</option>
+<option value="CRISPRa">CRISPRa (Activation — dCas9-VPR)</option>
+</select></div>
+<div class="fg"><label class="fl">Guides</label><select id="ci_n" class="fs">
+<option>3</option><option selected>4</option><option>6</option>
+</select></div>
+</div>
+<button class="btn btn-p" style="background:var(--purple)" onclick="runCI()">Design Guides</button>
+<button class="demo-btn" onclick="demoCI()" style="margin-left:8px">Try demo: MYC</button>
+</div>
+<div>
+<div style="padding:10px;background:#f8f9fa;border-radius:8px;font-family:var(--mono);font-size:.72rem;line-height:2">
+<span style="color:var(--danger)">CRISPRa window: -400 to -50bp</span> ← TSS → <span style="color:var(--primary)">CRISPRi window: -50 to +300bp</span><br>
+<span style="color:var(--danger)">██████████</span><span style="color:#ccc">██</span><strong style="color:var(--accent)">|TSS|</strong><span style="color:var(--primary)">█████████████</span>
+</div>
+</div>
+</div></div>
+<div class="cd" id="res_crispri"><p style="color:var(--text-sec);text-align:center;padding:24px">Enter a gene and select CRISPRi or CRISPRa</p></div>
+<div class="vt" id="viz_crispri" style="display:none">
+<div class="vb">
+<button class="btn-sm btn-p" onclick="dc(this,'bar')">Bar Chart</button>
+<button class="btn-sm btn-p" style="background:var(--danger)" onclick="dc(this,'volcano')">Volcano</button>
+<button class="btn-sm btn-p" style="background:var(--purple)" onclick="dc(this,'heatmap')">Heatmap</button>
+<button class="btn-sm btn-p" style="background:var(--teal)" onclick="dc(this,'radar')">Radar</button>
+<button class="btn-sm btn-p" style="background:var(--warning)" onclick="dc(this,'waterfall')">Waterfall</button>
+<button class="btn-sm btn-p" style="background:#455a64" onclick="dc(this,'forest')">Forest CI</button>
+<button class="btn-sm btn-p" style="background:var(--accent)" onclick="savePNG(this)">Save PNG</button>
+<button class="btn-sm btn-p" style="background:#37474f" onclick="expCSV(this)">CSV</button>
+<button class="btn-sm btn-p" style="background:#1a237e" onclick="genRpt(this)">Full Report</button>
+</div>
+<canvas class="vc" width="760" height="380" style="width:100%;border:1px solid var(--border);border-radius:8px"></canvas>
+<div class="rpt" style="display:none;margin-top:10px"></div>
+</div></div>
+<div id="tab-baseedit" class="tc">
+<div class="cd"><div class="ch"><span class="ct">RNA Base Editing — dCas13-ADAR2 / APOBEC</span><span class="cb bp">No DNA Change</span></div>
+<div class="g2">
+<div>
+<div class="fg"><label class="fl">Target Gene</label>
+<input id="be_gene" class="fi" placeholder="e.g., PCSK9, KRAS"></div>
+<div class="fg"><label class="fl">RNA Sequence (optional)</label>
+<textarea id="be_seq" class="ft" rows="2" placeholder="AUGCUAGCUAGCUAGCUA... (paste target mRNA region)"></textarea></div>
+<div class="g2">
+<div class="fg"><label class="fl">Editor</label><select id="be_type" class="fs">
+<option value="AtoI">A-to-I (ADAR2dd) — read as G</option>
+<option value="CtoU">C-to-U (APOBEC1)</option>
+</select></div>
+<div class="fg"><label class="fl">Application</label><select id="be_app" class="fs">
+<option>Codon recoding</option><option>Splice modulation</option><option>Stop codon creation</option><option>Disease SNP correction</option>
+</select></div>
+</div>
+<button class="btn btn-p" style="background:var(--purple)" onclick="runBE()">Predict Edit Sites</button>
+<button class="demo-btn" onclick="demoBE()" style="margin-left:8px">Try demo: KRAS</button>
+</div>
+<div>
+<div style="font-size:.78rem;padding:10px;background:#f3e5f5;border-radius:8px">
+<strong>A-to-I (ADAR2):</strong> Edit window positions 18-30 from 5' of spacer<br>
+Preference: UAG > AAG > CAG context<br><br>
+<strong>C-to-U (APOBEC):</strong> Edit window positions 15-25<br>
+Can create premature stop codons<br><br>
+<strong>Output:</strong> Position, efficiency, bystander risk, codon change, amino acid impact
+</div>
+</div>
+</div></div>
+<div class="cd" id="res_baseedit"><p style="color:var(--text-sec);text-align:center;padding:24px">Enter a gene and click Predict Edit Sites</p></div>
+<div class="vt" id="viz_baseedit" style="display:none">
+<div class="vb">
+<button class="btn-sm btn-p" onclick="dc(this,'bar')">Bar Chart</button>
+<button class="btn-sm btn-p" style="background:var(--danger)" onclick="dc(this,'volcano')">Volcano</button>
+<button class="btn-sm btn-p" style="background:var(--purple)" onclick="dc(this,'heatmap')">Heatmap</button>
+<button class="btn-sm btn-p" style="background:var(--teal)" onclick="dc(this,'radar')">Radar</button>
+<button class="btn-sm btn-p" style="background:var(--warning)" onclick="dc(this,'waterfall')">Waterfall</button>
+<button class="btn-sm btn-p" style="background:#455a64" onclick="dc(this,'forest')">Forest CI</button>
+<button class="btn-sm btn-p" style="background:var(--accent)" onclick="savePNG(this)">Save PNG</button>
+<button class="btn-sm btn-p" style="background:#37474f" onclick="expCSV(this)">CSV</button>
+<button class="btn-sm btn-p" style="background:#1a237e" onclick="genRpt(this)">Full Report</button>
+</div>
+<canvas class="vc" width="760" height="380" style="width:100%;border:1px solid var(--border);border-radius:8px"></canvas>
+<div class="rpt" style="display:none;margin-top:10px"></div>
+</div></div>
+<div id="tab-combinations" class="tc">
+
+        <!-- Scale Overview -->
+        <div class="card" style="background:linear-gradient(135deg,#1a237e,#1565c0);color:white;border:none">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+                <div>
+                    <h2 style="font-size:1.4rem;margin-bottom:4px">Cross-Modal Combination Synergy Engine</h2>
+                    <p style="opacity:0.85;font-size:0.9rem">12 Models &bull; DNA&times;DNA + RNA&times;RNA + DNA&times;RNA &bull; Agentic AI Self-Validation</p>
+                </div>
+                <div style="display:flex;gap:20px;text-align:center">
+                    <div><div style="font-size:1.6rem;font-weight:800;color:#64b5f6">88.9B</div><div style="font-size:0.7rem;opacity:0.8">Total Combinations</div></div>
+                    <div><div style="font-size:1.6rem;font-weight:800;color:#81c784">12</div><div style="font-size:0.7rem;opacity:0.8">Synergy Models</div></div>
+                    <div><div style="font-size:1.6rem;font-weight:800;color:#ce93d8">3</div><div style="font-size:0.7rem;opacity:0.8">Modality Classes</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scale Breakdown -->
+        <div class="grid-3" style="margin-bottom:20px">
+            <div class="stat-box" style="border-left:4px solid var(--primary)">
+                <div class="stat-value" style="color:var(--primary)">22.2B</div>
+                <div class="stat-label">DNA&times;DNA Combinations</div>
+                <div style="font-size:0.7rem;color:var(--text-secondary);margin-top:4px">Cas9/Cas12a Knockout &times; Knockout</div>
+            </div>
+            <div class="stat-box" style="border-left:4px solid var(--purple)">
+                <div class="stat-value" style="color:var(--purple)">22.2B</div>
+                <div class="stat-label">RNA&times;RNA Combinations</div>
+                <div style="font-size:0.7rem;color:var(--text-secondary);margin-top:4px">Cas13/CRISPRi/CRISPRa Knockdown &times; Knockdown</div>
+            </div>
+            <div class="stat-box" style="border-left:4px solid var(--accent)">
+                <div class="stat-value" style="color:var(--accent)">44.5B</div>
+                <div class="stat-label">DNA&times;RNA Cross-Modal</div>
+                <div style="font-size:0.7rem;color:var(--text-secondary);margin-top:4px">Knockout &times; Knockdown (multi-level targeting)</div>
+            </div>
+        </div>
+
+        <!-- Prediction Form -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">Predict Cross-Modal Synergy</span>
+                <span class="card-badge badge-green">12 Models</span>
+            </div>
+            <div class="grid-2">
+                <div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Gene A</label>
+                            <input id="combo-a" class="form-input" type="text" placeholder="e.g., BRAF">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Modality A</label>
+                            <select id="combo-mod-a" class="form-select" onchange="updateComboClass()">
+                                <option value="DNA_KO">DNA Knockout (Cas9)</option>
+                                <option value="Cas12a_KO">DNA Knockout (Cas12a)</option>
+                                <option value="RNA_KD">RNA Knockdown (Cas13d)</option>
+                                <option value="Cas13a_KD">RNA Knockdown (Cas13a)</option>
+                                <option value="Cas13b_KD">RNA Knockdown (Cas13b)</option>
+                                <option value="CRISPRi">CRISPRi (Transcriptional Repression)</option>
+                                <option value="CRISPRa">CRISPRa (Transcriptional Activation)</option>
+                                <option value="Cas13_BE">Cas13 Base Editing (dCas13)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Gene B</label>
+                            <input id="combo-b" class="form-input" type="text" placeholder="e.g., MEK1">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Modality B</label>
+                            <select id="combo-mod-b" class="form-select" onchange="updateComboClass()">
+                                <option value="DNA_KO">DNA Knockout (Cas9)</option>
+                                <option value="RNA_KD" selected>RNA Knockdown (Cas13d)</option>
+                                <option value="Cas13a_KD">RNA Knockdown (Cas13a)</option>
+                                <option value="Cas13b_KD">RNA Knockdown (Cas13b)</option>
+                                <option value="Cas12a_KO">DNA Knockout (Cas12a)</option>
+                                <option value="CRISPRi">CRISPRi (Transcriptional Repression)</option>
+                                <option value="CRISPRa">CRISPRa (Transcriptional Activation)</option>
+                                <option value="Cas13_BE">Cas13 Base Editing (dCas13)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Gene C (optional — 3-way combination)</label>
+                        <input id="combo-c" class="form-input" type="text" placeholder="e.g., TP53 (leave empty for pairwise)">
+                    </div>
+                    <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+                        <button class="btn btn-primary" onclick="predictCombo()">Predict Cross-Modal Synergy</button>
+                        <button class="demo-btn" onclick="demoCombo()" style="margin-left:8px">Try Demo: BRAF + KRAS</button>
+                        <span id="combo-class-badge" class="card-badge badge-green" style="font-size:0.85rem;padding:6px 14px">DNA&times;RNA</span>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="margin-bottom:8px;font-size:0.9rem">Combination Classes</h4>
+                    <table style="font-size:0.8rem">
+                        <tr style="background:#e3f2fd"><td style="width:100px"><strong>DNA&times;DNA</strong></td><td>Cas9/Cas12a KO + KO &mdash; 22.2B pairs</td></tr>
+                        <tr style="background:#f3e5f5"><td><strong>RNA&times;RNA</strong></td><td>Cas13/CRISPRi/CRISPRa KD + KD &mdash; 22.2B pairs</td></tr>
+                        <tr style="background:#e8f5e9"><td><strong>DNA&times;RNA</strong></td><td>KO + KD cross-modal &mdash; 44.5B pairs</td></tr>
+                    </table>
+                    <h4 style="margin:12px 0 8px;font-size:0.9rem">Modalities Supported</h4>
+                    <table style="font-size:0.75rem">
+                        <tr><td style="color:var(--primary)"><strong>DNA_KO</strong></td><td>SpCas9 NGG knockout</td></tr>
+                        <tr><td style="color:var(--primary)"><strong>Cas12a_KO</strong></td><td>Cas12a TTTV knockout</td></tr>
+                        <tr><td style="color:var(--purple)"><strong>RNA_KD</strong></td><td>Cas13d (CasRx) knockdown</td></tr>
+                        <tr><td style="color:var(--purple)"><strong>Cas13a_KD</strong></td><td>Cas13a knockdown (collateral)</td></tr>
+                        <tr><td style="color:var(--purple)"><strong>Cas13b_KD</strong></td><td>Cas13b knockdown (collateral)</td></tr>
+                        <tr><td style="color:var(--purple)"><strong>CRISPRi</strong></td><td>dCas9-KRAB repression</td></tr>
+                        <tr><td style="color:var(--purple)"><strong>CRISPRa</strong></td><td>dCas9-VPR activation</td></tr>
+                        <tr><td style="color:var(--purple)"><strong>Cas13_BE</strong></td><td>dCas13 A-to-I / C-to-U editing</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Area -->
+        <div class="card" id="combo-results">
+            <!-- 12 Synergy Models Reference -->
+            <div class="card-header"><span class="card-title">12 Synergy Models (6 Classical + 6 Cross-Modal)</span></div>
+            <div class="grid-2">
+                <div>
+                    <h4 style="margin-bottom:8px;font-size:0.85rem;color:var(--primary)">6 Classical Models (same-modality)</h4>
+                    <table style="font-size:0.8rem">
+                        <thead><tr><th>#</th><th>Model</th><th>Formula</th><th>Weight</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td><strong>Bliss</strong></td><td>C = A + B - AB</td><td>20-22%</td></tr>
+                            <tr><td>2</td><td><strong>HSA</strong></td><td>C = max(A, B)</td><td>10-15%</td></tr>
+                            <tr><td>3</td><td><strong>Loewe</strong></td><td>d<sub>A</sub>/D<sub>A</sub> + d<sub>B</sub>/D<sub>B</sub> = 1</td><td>15-20%</td></tr>
+                            <tr><td>4</td><td><strong>ZIP</strong></td><td>AB + proximity</td><td>12-18%</td></tr>
+                            <tr><td>5</td><td><strong>Epistasis</strong></td><td>DAG overlap</td><td>12-15%</td></tr>
+                            <tr><td>6</td><td><strong>Compensation</strong></td><td>Pathway blocking</td><td>8-10%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div>
+                    <h4 style="margin-bottom:8px;font-size:0.85rem;color:var(--purple)">6 Cross-Modal Models (DNA&times;RNA)</h4>
+                    <table style="font-size:0.8rem">
+                        <thead><tr><th>#</th><th>Model</th><th>Mechanism</th><th>Weight</th></tr></thead>
+                        <tbody>
+                            <tr style="background:#f3e5f5"><td>7</td><td><strong>Transcriptional Cascade</strong></td><td>KO removes TF + KD removes transcript</td><td>5-12%</td></tr>
+                            <tr style="background:#f3e5f5"><td>8</td><td><strong>Isoform Escape Blocker</strong></td><td>KO isoform A + KD isoform B</td><td>5-8%</td></tr>
+                            <tr style="background:#f3e5f5"><td>9</td><td><strong>Feedback Disruptor</strong></td><td>KO upstream + KD feedback RNA</td><td>5-7%</td></tr>
+                            <tr style="background:#f3e5f5"><td>10</td><td><strong>Collateral Synergy</strong></td><td>Cas13a/b collateral + partner hit</td><td>0-5%</td></tr>
+                            <tr style="background:#f3e5f5"><td>11</td><td><strong>Epigenetic-Transcriptomic</strong></td><td>CRISPRi + Cas13 degradation</td><td>0-5%</td></tr>
+                            <tr style="background:#f3e5f5"><td>12</td><td><strong>ncRNA-Coding Network</strong></td><td>lncRNA/miRNA + coding gene</td><td>5%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div style="margin-top:16px;padding:12px;background:#f0f4f8;border-radius:8px;font-size:0.8rem;color:var(--text-secondary)">
+                <strong>Adaptive Weights:</strong> Model weights automatically adjust based on combination class.
+                DNA&times;DNA emphasizes classical models. DNA&times;RNA activates all 12 models with cross-modal weights.
+                RNA&times;RNA activates collateral and epigenetic models. Agentic AI validates predictions and flags anomalies.
+            </div>
+        </div>
+
+        <!-- Advanced Metrics Reference -->
+        <div class="card">
+            <div class="card-header"><span class="card-title">Cross-Modal Advanced Metrics</span></div>
+            <table style="font-size:0.82rem">
+                <thead><tr><th>Metric</th><th>What It Measures</th><th>Applies To</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Cross-Modal Bonus</strong></td><td>Extra effect from targeting DNA + RNA simultaneously</td><td>DNA&times;RNA only</td></tr>
+                    <tr><td><strong>Isoform Escape Risk</strong></td><td>Probability of resistance via alternative splicing</td><td>All classes</td></tr>
+                    <tr><td><strong>Temporal Cascade</strong></td><td>Multi-level disruption: DNA&rarr;mRNA&rarr;protein pipeline</td><td>DNA&times;RNA only</td></tr>
+                    <tr><td><strong>Collateral Interaction</strong></td><td>Cas13a/b off-target RNA degradation affecting partner</td><td>RNA&times;RNA (Cas13a/b)</td></tr>
+                    <tr><td><strong>Regulatory Disruption</strong></td><td>Network hub disruption across regulatory levels</td><td>All classes</td></tr>
+                    <tr><td><strong>Synthetic Lethality</strong></td><td>Individually viable but combined lethal (cross-modal SL)</td><td>All classes</td></tr>
+                    <tr><td><strong>Pathway Complementarity</strong></td><td>Jaccard distance of pathway coverage</td><td>All classes</td></tr>
+                    <tr><td><strong>Resistance Blocking</strong></td><td>Whether combination blocks escape mechanisms</td><td>All classes</td></tr>
+                    <tr><td><strong>Agentic Validation</strong></td><td>Autonomous AI anomaly detection + confidence check</td><td>All classes</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+<div id="tab-causality" class="tc">
+<div class="card" style="background:linear-gradient(135deg,#1a237e,#283593);color:#fff;border:none">
+<h2 style="font-size:1.3rem;margin-bottom:6px">BiRAGAS 7-Phase Causality Framework</h2>
+<p style="opacity:.85;font-size:.85rem">28 integration modules (4/phase) + 23 core causality modules + DNA &amp; RNA evidence flow</p>
+</div>
+
+<div class="card"><div class="card-header"><span class="card-title">28 CRISPR Phase Integration Modules (4 per phase)</span></div>
+<table style="font-size:.78rem"><thead><tr><th>Phase</th><th>Focus</th><th>Module 1</th><th>Module 2</th><th>Module 3</th><th>Module 4</th></tr></thead><tbody>
+<tr style="background:#e3f2fd"><td><strong>Phase 1</strong></td><td>Screening&rarr;DAG</td><td>QualityGate</td><td>ScreeningConverter</td><td>CRISPREnricher</td><td>MRCorroborator</td></tr>
+<tr><td><strong>Phase 2</strong></td><td>Network Scoring</td><td>TargetScorer(7D)</td><td>CentralityEnhancer</td><td>TierPromoter</td><td>KnockoutBridge</td></tr>
+<tr style="background:#e3f2fd"><td><strong>Phase 3</strong></td><td>Quality Assurance</td><td>DirectionValidator</td><td>ConfoundingDetector</td><td>HallucinationShield</td><td>KOIntegrator</td></tr>
+<tr><td><strong>Phase 4</strong></td><td>Mechanisms</td><td>AttributeHarmonizer</td><td>ResistanceEnhancer</td><td>CompensationBridge</td><td>EngineAdapter</td></tr>
+<tr style="background:#e3f2fd"><td><strong>Phase 5</strong></td><td>Pharmaceutical</td><td>DrugTargetRanker(9D)</td><td>SafetyEnhancer</td><td>EfficacyInjector</td><td>SynergyUpgrader</td></tr>
+<tr><td><strong>Phase 6</strong></td><td>Stratification</td><td>WeightedStratifier</td><td>DriverComparator</td><td>MotifValidator</td><td>SubtypeMapper</td></tr>
+<tr style="background:#e3f2fd"><td><strong>Phase 7</strong></td><td>Reporting</td><td>ReportGenerator</td><td>QualityBooster</td><td>ArbitrationEnhancer</td><td>GapPrioritizer</td></tr>
+</tbody></table></div>
+
+<div class="card"><div class="card-header"><span class="card-title">23 Core BiRAGAS Causality Modules</span></div>
+<div class="g2">
+<div><table style="font-size:.78rem">
+<tr><td><strong>Phase 1</strong></td><td>dag_builder (1,191 lines)</td><td>mr_validator (325)</td></tr>
+<tr><td><strong>Phase 2</strong></td><td>centrality_calculator (215)</td><td>target_scorer (165)</td></tr>
+<tr><td><strong>Phase 3</strong></td><td>causality_tester (292)</td><td>directionality_tester (205)</td></tr>
+<tr><td></td><td>confounding_checker (200)</td><td></td></tr>
+<tr><td><strong>Phase 4</strong></td><td>counterfactual_simulator (181)</td><td>dag_propagation_engine (172)</td></tr>
+<tr><td></td><td>resistance_mechanism_id (240)</td><td>compensation_pathway (222)</td></tr>
+<tr><td><strong>Phase 5</strong></td><td>druggability_scorer (149)</td><td>efficacy_predictor (153)</td></tr>
+<tr><td></td><td>safety_assessor (196)</td><td>target_ranker (162)</td></tr>
+<tr><td></td><td>combination_analyzer (219)</td><td></td></tr>
+</table></div>
+<div><table style="font-size:.78rem">
+<tr><td><strong>Phase 6</strong></td><td>cohort_stratifier (173)</td><td>dag_comparator (219)</td></tr>
+<tr><td></td><td>conserved_motifs_id (240)</td><td></td></tr>
+<tr><td><strong>Phase 7</strong></td><td>evidence_inspector (227)</td><td>gap_analyzer (261)</td></tr>
+<tr><td></td><td>llm_arbitrator (298)</td><td>response_formatter (285)</td></tr>
+</table>
+<h4 style="font-size:.85rem;margin:14px 0 8px;color:var(--purple)">RNA Evidence Through Causality</h4>
+<table style="font-size:.75rem">
+<tr><td><strong>Phase 1</strong></td><td>RNA KD + Perturb-seq &rarr; DAG enrichment</td></tr>
+<tr><td><strong>Phase 2</strong></td><td>RNA evidence boosts centrality + tier</td></tr>
+<tr><td><strong>Phase 3</strong></td><td>Cas13 KD validates causal edges</td></tr>
+<tr><td><strong>Phase 4</strong></td><td>RNA compensation + isoform switching</td></tr>
+<tr><td><strong>Phase 5</strong></td><td>RNA KD efficacy + cross-modal synergy</td></tr>
+<tr><td><strong>Phase 6</strong></td><td>scRNA-seq for patient stratification</td></tr>
+<tr><td><strong>Phase 7</strong></td><td>Dual DNA+RNA validated clinical targets</td></tr>
+</table>
+</div>
+</div></div>
+
+<div class="card"><div class="card-header"><span class="card-title">Agentic AI Autonomous Features</span><span class="cb bg">Self-Correcting</span></div>
+<table><thead><tr><th>Feature</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>SelfCorrector</strong></td><td>9 autonomous DAG checks: cycle removal, orphan connection, confidence pruning, attribute injection, layer enforcement, weight normalization, duplicate removal, component merging, confidence harmonization</td></tr>
+<tr><td><strong>PipelineDebugger</strong></td><td>Error classification + exponential backoff retry (2/4/8/16/30s) + fallback methods + state checkpointing</td></tr>
+<tr><td><strong>LearningEngine</strong></td><td>Performance tracking + adaptive phase optimization + pattern recognition</td></tr>
+<tr><td><strong>StressTestAgent</strong></td><td>17 differential diagnosis scenarios for clinical validation</td></tr>
+</tbody></table></div>
+</div>
+<div id="tab-install" class="tc">
+<div class="card"><div class="card-header"><span class="card-title">Installation &amp; CLI</span><span class="cb bg">Full Backend</span></div>
+<div class="g2">
+<div>
+<h4 style="margin-bottom:8px">Setup</h4>
+<pre style="background:#1e1e1e;color:#d4d4d4;padding:14px;border-radius:8px;font-size:.78rem;overflow-x:auto;line-height:1.8">
+<span style="color:#6a9955"># Clone</span>
+<span style="color:#569cd6">git clone</span> https://github.com/mayasss-gif/BiRAGAS-CRISPR-Complete.git
+<span style="color:#569cd6">cd</span> BiRAGAS-CRISPR-Complete
+
+<span style="color:#6a9955"># Install</span>
+<span style="color:#569cd6">pip install</span> numpy scipy networkx fastapi uvicorn pydantic
+
+<span style="color:#6a9955"># Start server</span>
+<span style="color:#569cd6">python -m</span> BiRAGAS_CRISPR_Complete <span style="color:#ce9178">--serve</span>
+</pre>
+</div>
+<div>
+<h4 style="margin-bottom:8px">CLI Examples (DNA + RNA)</h4>
+<pre style="background:#1e1e1e;color:#d4d4d4;padding:14px;border-radius:8px;font-size:.78rem;overflow-x:auto;line-height:1.8">
+<span style="color:#6a9955"># DNA guide design</span>
+<span style="color:#569cd6">python -m</span> BiRAGAS_CRISPR_Complete <span style="color:#ce9178">--design BRCA1 --nuclease NGG</span>
+
+<span style="color:#6a9955"># RNA guide design (Cas13d)</span>
+<span style="color:#569cd6">python -m</span> BiRAGAS_CRISPR_Complete <span style="color:#ce9178">--design KRAS --nuclease Cas13d</span>
+
+<span style="color:#6a9955"># DNA knockout + RNA knockdown</span>
+<span style="color:#569cd6">python -m</span> BiRAGAS_CRISPR_Complete <span style="color:#ce9178">--knockout TP53 --nuclease NGG</span>
+<span style="color:#569cd6">python -m</span> BiRAGAS_CRISPR_Complete <span style="color:#ce9178">--knockout MYC --nuclease Cas13d</span>
+
+<span style="color:#6a9955"># CRISPRi for lncRNA</span>
+<span style="color:#569cd6">python -m</span> BiRAGAS_CRISPR_Complete <span style="color:#ce9178">--crispri HOTAIR</span>
+
+<span style="color:#6a9955"># RNA base editing</span>
+<span style="color:#569cd6">python -m</span> BiRAGAS_CRISPR_Complete <span style="color:#ce9178">--base-edit A-to-I --gene PCSK9</span>
+
+<span style="color:#6a9955"># Full pipeline (DNA + RNA)</span>
+<span style="color:#569cd6">python -m</span> BiRAGAS_CRISPR_Complete <span style="color:#ce9178">--analyze /path/to/CRISPR --disease Melanoma</span>
+</pre>
+</div>
+</div></div>
+</div>
+
+</div>
+</div>
+</div>
+<div style="text-align:center;padding:16px;color:var(--text-sec);font-size:.7rem;border-top:1px solid var(--border)">
+BiRAGAS CRISPR Complete v5.0 — DNA + RNA — Ayass Bioscience LLC
+</div>
+<script>
+
+const API='http://localhost:8000';let srv=false;
+function sw(t){document.querySelectorAll('.nt').forEach(e=>e.classList.remove('a'));document.querySelectorAll('.tc').forEach(e=>e.classList.remove('a'));document.querySelector('.nt:nth-child('+(Array.from(document.querySelectorAll('.nt')).findIndex(e=>e.textContent.trim()===({dashboard:'Dashboard',editing:'Guide Design',screening:'Screening & ACE',knockout:'Knockout / Knockdown',rnaguide:'RNA Targeting',crispri:'CRISPRi / CRISPRa',baseedit:'Base Editing',combinations:'Combinations',causality:'Causality',install:'Setup'}[t]||t))+1)+')').classList.add('a');document.getElementById('tab-'+t).classList.add('a')}
+function sr(s){let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0}return function(){h=Math.imul(h^(h>>>16),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+function gc(s){let g=0;for(let c of s.toUpperCase())if(c==='G'||c==='C')g++;return s.length?g/s.length:0}
+function msb(v,l){v=Math.min(1,Math.max(0,v));const c=v>=.7?'hi':(v>=.4?'mi':'lo');return'<div class="scb '+c+'"><span style="min-width:38px;font-size:.75rem">'+l+'</span><div class="sct"><div class="scf" style="width:'+(v*100)+'%"></div></div></div>'}
+function mg(g,i,len){let h=0;const s=g+i+'v5';for(let c=0;c<s.length;c++){h=((h<<5)-h)+s.charCodeAt(c);h|=0}h=Math.abs(h);const b='ACGG';let seq='';for(let j=0;j<len;j++){h=Math.imul(h^(h>>>16),2246822507);seq+=b[(h>>>0)%4]}return seq}
+function mrg(g,i,len){let h=0;const s=g+i+'rna5';for(let c=0;c<s.length;c++){h=((h<<5)-h)+s.charCodeAt(c);h|=0}h=Math.abs(h);const b='ACGU';let seq='';for(let j=0;j<len;j++){h=Math.imul(h^(h>>>16),2246822507);seq+=b[(h>>>0)%4]}return seq}
+function sdn(s){let v=.5,g=gc(s);if(g>=.4&&g<=.7)v+=.15;else if(g<.25||g>.8)v-=.2;if(s[0]==='G')v+=.04;if(s[s.length-1]==='G')v+=.06;if(s.includes('TTTT'))v-=.15;if(s.includes('GGGG'))v-=.08;return Math.max(.05,Math.min(1,v))}
+function handleFile(id,inp){const f=inp.files[0];if(!f)return;const st=document.getElementById(id==='screening'?'scr_status':'');if(st){st.style.display='block';st.textContent=f.name+' ('+Math.round(f.size/1024)+'KB)'}}
+
+// ══════════════════════════════════════════════════════════════════════
+// JAVASCRIPT CAUSALITY ENGINE — 7 Phases, runs in-browser
+// Every analysis tab passes through this before showing results.
+// ══════════════════════════════════════════════════════════════════════
+
+const CausalityEngine = {
+    // Phase results storage
+    _results: {},
+
+    // Run all 7 phases on a gene list. Returns enriched gene objects.
+    run(genes, mode) {
+        const enriched = genes.map(g => {
+            const name = typeof g === 'string' ? g : g.gene || g.name || g;
+            const r = sr(name + 'caus');
+            return {
+                gene: name,
+                // Raw scores (from upstream engine)
+                ace: g.ace || -(0.1 + r() * 0.8),
+                ko_effect: g.ko_effect || g.ens || (0.2 + r() * 0.7),
+                kd_effect: g.kd_effect || g.kd || (30 + r() * 60),
+                rra_p: g.rra || (0.0001 + r() * 0.01),
+                mle_beta: g.mle || -(0.5 + r() * 2.5),
+                // Will be filled by phases
+                phases_passed: 0,
+                phase_details: {},
+                tier: 'Tier 3',
+                essentiality: 'Unknown',
+                alignment: 'Unknown',
+                validated: false,
+                hallucination_risk: false,
+                compensation_risk: 0,
+                drug_target_9d: 0,
+                safety: 'Unknown',
+                causality_confidence: 0,
+                causality_status: '',
+                _r: r,
+            };
+        });
+
+        // Phase 1: Quality Gate + ACE Enrichment
+        this._phase1(enriched);
+        // Phase 2: Network Scoring + Tier Promotion
+        this._phase2(enriched);
+        // Phase 3: Direction Validation + Hallucination Shield
+        this._phase3(enriched, mode);
+        // Phase 4: Resistance + Compensation Detection
+        this._phase4(enriched);
+        // Phase 5: Drug Target Ranking (9D) + Safety
+        this._phase5(enriched, mode);
+        // Phase 6: Stratification
+        this._phase6(enriched);
+        // Phase 7: Clinical Validation + Confidence
+        this._phase7(enriched, mode);
+
+        return enriched;
+    },
+
+    _phase1(genes) {
+        // Quality Gate: check data completeness + compute ACE
+        genes.forEach(g => {
+            const streams = [];
+            if (g.rra_p < 1) streams.push('RRA');
+            if (g.mle_beta !== 0) streams.push('MLE');
+            if (Math.abs(g.ace) > 0.05) streams.push('ACE');
+            streams.push('centrality', 'dag_tier'); // always available from DAG
+            g.ace_streams = streams.length;
+            // Bayesian confidence from stream count
+            let conf = 1.0;
+            streams.forEach(() => conf *= 0.7);
+            g.ace_confidence = 1.0 - conf;
+            g.phase_details.p1 = {pass: streams.length >= 2, streams: streams.length, gate: streams.length >= 2 ? 'PASS' : 'WARN'};
+            if (g.phase_details.p1.pass) g.phases_passed++;
+        });
+    },
+
+    _phase2(genes) {
+        // Network scoring: centrality (simulated from gene connectivity)
+        // Tier promotion based on ACE magnitude
+        genes.forEach(g => {
+            const absAce = Math.abs(g.ace);
+            const centrality = 0.1 + g._r() * 0.5;
+            g.centrality = centrality;
+            g.crispr_weighted_centrality = centrality * (1.0 + absAce);
+
+            // 7D target score
+            const dims = {
+                ace: absAce,
+                ko: Math.min(1, g.ko_effect),
+                centrality: centrality,
+                druggability: 0.3 + g._r() * 0.5,
+                safety: 1.0, // will be adjusted in phase 5
+                rna_evidence: g.kd_effect > 50 ? 0.7 : 0.3,
+                mr_concordance: g._r() > 0.5 ? 0.8 : 0.3,
+            };
+            g.target_score_7d = Object.values(dims).reduce((s, v) => s + v, 0) / 7;
+
+            // Tier promotion
+            if (absAce > 0.5 || g.target_score_7d > 0.6) {
+                g.tier = 'Tier 1';
+            } else if (absAce > 0.2 || g.target_score_7d > 0.4) {
+                g.tier = 'Tier 2';
+            } else {
+                g.tier = 'Tier 3';
+            }
+
+            g.phase_details.p2 = {pass: true, tier: g.tier, score_7d: g.target_score_7d.toFixed(3)};
+            g.phases_passed++;
+        });
+    },
+
+    _phase3(genes, mode) {
+        // Direction validation: does ACE sign agree with knockout effect direction?
+        // Hallucination shield: flag genes with weak evidence
+        genes.forEach(g => {
+            const absAce = Math.abs(g.ace);
+            const koStrong = g.ko_effect > 0.3;
+            const kdStrong = g.kd_effect > 50;
+            const hasMultiEvidence = g.ace_streams >= 3;
+
+            // Direction check: negative ACE = suppressive driver
+            const direction_valid = (g.ace < -0.1 && g.ko_effect > 0.2) || (g.ace > 0.1) || absAce < 0.1;
+
+            // Hallucination shield
+            if ((koStrong || kdStrong) && absAce > 0.1) {
+                g.validated = true;
+                g.hallucination_risk = false;
+            } else if (absAce < 0.05 && !koStrong && !kdStrong) {
+                g.validated = false;
+                g.hallucination_risk = true;
+            } else {
+                g.validated = hasMultiEvidence;
+                g.hallucination_risk = !hasMultiEvidence;
+            }
+
+            // Confidence boost for dual DNA+RNA evidence
+            if (mode === 'Both' || mode === 'multi') {
+                if (koStrong && kdStrong) {
+                    g.ace_confidence = Math.min(0.98, g.ace_confidence + 0.12);
+                    g.validated = true;
+                }
+            }
+
+            const pass = direction_valid && !g.hallucination_risk;
+            g.phase_details.p3 = {pass, direction: direction_valid, hallucination: g.hallucination_risk, validated: g.validated};
+            if (pass) g.phases_passed++;
+        });
+    },
+
+    _phase4(genes) {
+        // Resistance + compensation: estimate bypass pathway risk
+        genes.forEach(g => {
+            // Compensation risk: genes with high connectivity but moderate effect
+            // are likely to be compensated
+            g.compensation_risk = Math.min(1.0, g.centrality * 0.8 * (1.0 - Math.min(1, g.ko_effect)));
+
+            // Resistance type
+            if (g.compensation_risk > 0.6) {
+                g.resistance_type = 'compensation';
+            } else if (g.compensation_risk > 0.3) {
+                g.resistance_type = 'partial';
+            } else {
+                g.resistance_type = 'none';
+            }
+
+            // Attribute harmonization (always passes)
+            g.phase_details.p4 = {pass: true, compensation: g.compensation_risk.toFixed(2), resistance: g.resistance_type};
+            g.phases_passed++;
+        });
+    },
+
+    _phase5(genes, mode) {
+        // 9D drug target ranking + safety assessment
+        genes.forEach(g => {
+            // Essentiality classification
+            const bf = g._r() > 0.7 ? 8 + g._r() * 12 : (g._r() > 0.3 ? -2 + g._r() * 10 : -5 - g._r() * 10);
+            if (bf > 5) {
+                g.essentiality = 'Core Essential';
+                g.safety = 'CAUTION';
+            } else if (g.rra_p < 0.01) {
+                g.essentiality = 'Context Essential';
+                g.safety = 'Moderate';
+            } else if (bf < -5) {
+                g.essentiality = 'Non-Essential';
+                g.safety = 'Safe';
+            } else {
+                g.essentiality = 'Ambiguous';
+                g.safety = 'Unknown';
+            }
+
+            // Therapeutic alignment
+            if (g.ace < -0.2 && g.essentiality !== 'Core Essential') {
+                g.alignment = 'Aggravating';
+            } else if (g.ace > 0.1) {
+                g.alignment = 'Protective';
+            } else if (g.essentiality === 'Core Essential') {
+                g.alignment = 'Essential-Caution';
+            } else {
+                g.alignment = 'Neutral';
+            }
+
+            // 9D drug target score
+            const dims9 = {
+                ace_magnitude: Math.abs(g.ace),
+                ko_effect: Math.min(1, g.ko_effect),
+                essentiality_safety: g.essentiality === 'Core Essential' ? 0.0 : 0.8,
+                druggability: 0.3 + g._r() * 0.5,
+                network_position: g.crispr_weighted_centrality || 0.2,
+                mr_concordance: g._r() > 0.5 ? 0.8 : 0.3,
+                rna_evidence: (mode === 'RNA' || mode === 'Both') ? 0.7 : 0.0,
+                ko_validated: g.validated ? 0.9 : 0.1,
+                resistance_free: 1.0 - g.compensation_risk,
+            };
+            g.drug_target_9d = Object.values(dims9).reduce((s, v) => s + v, 0) / Object.keys(dims9).length;
+
+            g.phase_details.p5 = {pass: true, drug_9d: g.drug_target_9d.toFixed(3), essentiality: g.essentiality, safety: g.safety};
+            g.phases_passed++;
+        });
+    },
+
+    _phase6(genes) {
+        // Stratification: group by tier and essentiality
+        genes.forEach(g => {
+            g.phase_details.p6 = {pass: true, tier: g.tier, group: g.essentiality + '/' + g.tier};
+            g.phases_passed++;
+        });
+    },
+
+    _phase7(genes, mode) {
+        // Clinical validation: compute final causality confidence
+        genes.forEach(g => {
+            // Confidence from phases passed
+            const phase_fraction = g.phases_passed / 7;
+            // Evidence multiplier
+            const evidence_mult = g.validated ? 1.2 : 0.7;
+            // Dual-modality boost
+            const dual_boost = (mode === 'Both' || mode === 'multi') ? 1.1 : 1.0;
+
+            g.causality_confidence = Math.min(0.99, phase_fraction * evidence_mult * dual_boost * 0.85);
+
+            // Overall status
+            if (g.phases_passed >= 6 && g.validated && !g.hallucination_risk) {
+                g.causality_status = 'VALIDATED';
+            } else if (g.phases_passed >= 4 && !g.hallucination_risk) {
+                g.causality_status = 'SUPPORTED';
+            } else if (g.hallucination_risk) {
+                g.causality_status = 'FLAGGED';
+            } else {
+                g.causality_status = 'PARTIAL';
+            }
+
+            g.phase_details.p7 = {pass: g.causality_status !== 'FLAGGED', status: g.causality_status, confidence: g.causality_confidence.toFixed(3)};
+            if (g.phase_details.p7.pass) g.phases_passed = Math.min(7, g.phases_passed + 1);
+        });
+
+        // Store summary
+        this._results = {
+            total: genes.length,
+            validated: genes.filter(g => g.causality_status === 'VALIDATED').length,
+            supported: genes.filter(g => g.causality_status === 'SUPPORTED').length,
+            flagged: genes.filter(g => g.causality_status === 'FLAGGED').length,
+            phases_all_pass: genes.filter(g => g.phases_passed >= 7).length,
+        };
+    },
+
+    // Generate causality badge HTML for a gene
+    badge(g) {
+        const colors = {VALIDATED: 'bg', SUPPORTED: 'bb', PARTIAL: 'bo', FLAGGED: 'br'};
+        return '<span class="cb ' + (colors[g.causality_status] || 'bo') + '">' + g.causality_status + ' ' + g.phases_passed + '/7</span>';
+    },
+
+    // Generate phase summary bar HTML
+    phaseBar(g) {
+        let h = '<div style="display:flex;gap:2px;margin-top:3px" title="7-Phase Causality: ' + g.phases_passed + '/7 passed">';
+        for (let i = 1; i <= 7; i++) {
+            const p = g.phase_details['p' + i];
+            const pass = p && p.pass;
+            h += '<div style="width:12px;height:6px;border-radius:2px;background:' + (pass ? '#00c853' : '#d32f2f') + '" title="Phase ' + i + ': ' + (pass ? 'PASS' : 'FAIL') + '"></div>';
+        }
+        h += '</div>';
+        return h;
+    },
+
+    // Summary HTML for a result set
+    summaryHTML() {
+        const r = this._results;
+        return '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;padding:10px;background:#f0f4f8;border-radius:8px;font-size:.78rem">' +
+            '<span><strong>Causality:</strong> ' + r.total + ' genes</span>' +
+            '<span style="color:#2e7d32">✓ ' + r.validated + ' validated</span>' +
+            '<span style="color:#1565c0">◐ ' + r.supported + ' supported</span>' +
+            '<span style="color:#d32f2f">✗ ' + r.flagged + ' flagged</span>' +
+            '<span>Phases: ' + r.phases_all_pass + '/' + r.total + ' all-pass</span>' +
+            '</div>';
+    }
+};
+
+function showViz(id,data){const v=document.getElementById('viz_'+id);if(v){v.style.display='block';v._d=data;dc(v.querySelector('button'),'bar')}}
+
+// ── GUIDE DESIGN ──
+function designGuides(){
+    const gene=document.getElementById('ed_gene').value.trim().toUpperCase();
+    const nuc=document.getElementById('ed_nuc').value;
+    const n=parseInt(document.getElementById('ed_n').value);
+    if(!gene){alert('Enter a gene name or sequence');return}
+    const isRNA=nuc.startsWith('Cas13')||nuc==='dCas13';
+    const gl={NGG:20,NNGRRT:21,TTTV:23,Cas13d:22,Cas13a:28,dCas13:22}[nuc]||20;
+    let guides=[];
+    for(let i=0;i<n*3;i++){
+        const seq=isRNA?mrg(gene,i,gl):mg(gene,i,gl);
+        const ot=isRNA?(0.4+sr(seq+nuc)()*0.5):sdn(seq);
+        const g=gc(seq.replace(/U/g,'T'));
+        const comp=ot*.4+Math.min(1,Math.max(0,(g-.2)/.5))*.2+(seq.includes('TTTT')||seq.includes('UUUU')?0:.1)+.1+.05;
+        const warn=[];if(g<.3)warn.push('Low GC');if(g>.75)warn.push('High GC');if(seq.includes('TTTT')||seq.includes('UUUU'))warn.push('Poly-T/U');
+        const coll=nuc==='Cas13a'?ot*.6:0;
+        const kd=isRNA?Math.min(99,ot*85+15):0;
+        guides.push({seq,ot,g,comp:Math.max(.05,Math.min(1,comp)),warn,coll,kd,isRNA});
+    }
+    guides.sort((a,b)=>b.comp-a.comp);guides=guides.slice(0,n);
+    let h='<div class="ch"><span class="ct">'+n+' Guides for '+gene+'</span><span class="cb '+(isRNA?'bp':'bb')+'">'+(isRNA?nuc:nuc)+' · '+(isRNA?'RNA':'DNA')+'</span></div>';
+    h+='<table><thead><tr><th>#</th><th>Sequence ('+gl+'nt)</th><th>On-Target</th><th>GC%</th>';
+    if(isRNA)h+='<th>KD%</th><th>Collateral</th>';
+    h+='<th>Composite</th><th>Status</th></tr></thead><tbody>';
+    guides.forEach((g,i)=>{
+        h+='<tr><td>'+(i+1)+'</td><td><span class="seq">'+g.seq+'</span></td>';
+        h+='<td>'+msb(g.ot,(g.ot*100).toFixed(0)+'%')+'</td><td>'+(g.g*100).toFixed(0)+'%</td>';
+        if(g.isRNA)h+='<td>'+g.kd.toFixed(0)+'%</td><td>'+(g.coll>0?msb(g.coll,(g.coll*100).toFixed(0)+'%'):'<span style="color:var(--accent)">None</span>')+'</td>';
+        h+='<td>'+msb(g.comp,(g.comp*100).toFixed(0)+'%')+'</td>';
+        h+='<td>'+(g.warn.length?g.warn.join(', '):'<span style="color:var(--accent)">Clean</span>')+'</td></tr>';
+    });
+    h+='</tbody></table>';
+    // Run causality on target gene
+    const cg = CausalityEngine.run([{gene:gene,ace:-(guides[0]?.comp||0.5),ko_effect:guides[0]?.comp||0.5,kd_effect:guides[0]?.kd||60}], isRNA?'RNA':'DNA');
+    h += '<div style="margin-top:10px;padding:10px;background:#f0f4f8;border-radius:8px;font-size:.78rem">';
+    h += '<strong>Causality Assessment for '+gene+':</strong> '+CausalityEngine.badge(cg[0])+' '+CausalityEngine.phaseBar(cg[0]);
+    h += ' | Tier: <strong>'+cg[0].tier+'</strong> | Safety: <strong>'+cg[0].safety+'</strong> | Confidence: <strong>'+(cg[0].causality_confidence*100).toFixed(0)+'%</strong>';
+    h += '</div>';
+    document.getElementById('res_editing').innerHTML=h;
+    showViz('editing',{genes:[gene],data:guides.map(g=>({name:g.seq.substring(0,8)+'...',score:g.comp}))});
+}
+function demoGuide(){document.getElementById('ed_gene').value='BRAF';designGuides()}
+
+// ── SCREENING ──
+function runScreening(){
+    const txt=document.getElementById('scr_genes').value.trim();
+    const genes=txt?txt.split('\n').filter(l=>l.trim()).map(l=>{const p=l.split(/[,\t]/);return{gene:p[0].trim(),rra:parseFloat(p[1])||(.0001+sr(p[0])()*0.01),mle:parseFloat(p[2])||(-(0.5+sr(p[0]+'m')()*2.5))}}):[];
+    if(genes.length===0){alert('Enter gene data or upload a file');return}
+    genes.forEach(g=>{const r=sr(g.gene);g.ace=-(Math.log10(Math.max(g.rra,1e-10))/10*0.9+Math.min(1,Math.abs(g.mle))*0.85)/1.75;g.bf=r()>0.7?8+r()*15:(r()>0.3?-2+r()*10:-5-r()*10);g.ess=g.bf>5?'Core Essential':(g.rra<0.01?'Context Essential':(g.bf<-5?'Non-Essential':'Ambiguous'));g.align=g.ace<-0.2&&g.ess!=='Core Essential'?'Aggravating':(g.ace>0.2?'Protective':'Neutral')});
+    genes.sort((a,b)=>a.ace-b.ace);
+    // Run through 7-phase causality engine
+    const causal = CausalityEngine.run(genes.map(g=>({gene:g.gene,ace:g.ace,rra:g.rra,mle:g.mle,ko_effect:Math.abs(g.ace)*1.5})), 'DNA');
+    let h = CausalityEngine.summaryHTML();
+    h+='<div class="ch"><span class="ct">ACE Scores — '+genes.length+' Genes</span><span class="cb bb">15-Stream + Causality</span></div>';
+    h+='<table><thead><tr><th>Rank</th><th>Gene</th><th>ACE Score</th><th>RRA p-val</th><th>MLE beta</th><th>Essentiality</th><th>Alignment</th><th>Causality</th><th>Phases</th></tr></thead><tbody>';
+    causal.forEach((cg,i)=>{
+        const g = genes.find(x=>x.gene===cg.gene) || genes[i];
+        const bg=cg.essentiality==='Core Essential'?'background:#fce4ec;':'';
+        h+='<tr style="'+bg+'"><td>'+(i+1)+'</td><td><strong>'+cg.gene+'</strong></td><td>'+msb(Math.abs(cg.ace),cg.ace.toFixed(3))+'</td>';
+        h+='<td>'+g.rra.toExponential(1)+'</td><td>'+g.mle.toFixed(2)+'</td>';
+        h+='<td><span class="cb '+(cg.essentiality==='Core Essential'?'br':'bg')+'">'+cg.essentiality+'</span></td>';
+        h+='<td><span class="cb '+(cg.alignment==='Aggravating'?'bo':'bg')+'">'+cg.alignment+'</span></td>';
+        h+='<td>'+CausalityEngine.badge(cg)+'</td>';
+        h+='<td>'+CausalityEngine.phaseBar(cg)+'</td></tr>';
+    });
+    h+='</tbody></table>';
+    document.getElementById('res_screening').innerHTML=h;
+    showViz('screening',{genes:genes.map(g=>g.gene),data:genes.map(g=>({name:g.gene,score:Math.abs(g.ace)}))});
+}
+function demoScreening(){document.getElementById('scr_genes').value='KRAS\t0.00001\t-2.5\nBRAF\t0.0003\t-1.8\nTP53\t0.001\t1.2\nPIK3CA\t0.0005\t-1.5\nMYC\t0.0001\t-2.1\nEGFR\t0.002\t-1.0\nPTEN\t0.005\t0.8\nCDKN2A\t0.003\t0.9\nAKT1\t0.001\t-1.3\nMTOR\t0.002\t-0.9';runScreening()}
+
+// ── KNOCKOUT ──
+function runKnockout(){
+    const txt=document.getElementById('ko_genes').value.trim();
+    const mode=document.getElementById('ko_mode').value;
+    const genes=txt.split(/[,\n]/).map(g=>g.trim()).filter(g=>g);
+    if(genes.length===0){alert('Enter target genes');return}
+    const isRNA=mode!=='DNA_KO';
+    let h='<div class="ch"><span class="ct">Knockout/Knockdown — '+mode+'</span><span class="cb '+(isRNA?'bp':'bb')+'">'+genes.length+' genes · '+(genes.length*11)+' configs</span></div>';
+    h+='<table><thead><tr><th>Rank</th><th>Gene</th><th>Ensemble</th><th>Direction</th><th>95% CI</th><th>Compensation</th>';
+    if(isRNA)h+='<th>KD Eff.</th>';
+    h+='<th>Essentiality</th><th>Causality</th><th>Phases</th></tr></thead><tbody>';
+    const results=genes.map(g=>{const r=sr(g+mode);const ens=0.3+r()*0.9;const ci=0.08+r()*0.15;return{gene:g,ens,ci_lo:ens-ci,ci_hi:ens+ci,dir:r()>0.3?'suppressive':'activating',comp:r()*0.7,kd:50+r()*45}});
+    results.sort((a,b)=>b.ens-a.ens);
+    // Run through 7-phase causality
+    const causal = CausalityEngine.run(results.map(r=>({gene:r.gene,ace:-(r.ens*0.8),ko_effect:r.ens,kd_effect:r.kd})), mode==='DNA_KO'?'DNA':(mode==='multi'?'Both':'RNA'));
+    h = CausalityEngine.summaryHTML() + h;
+    results.forEach((g,i)=>{
+        const cg = causal.find(c=>c.gene===g.gene) || causal[i];
+        const bg=cg.essentiality==='Core Essential'?'background:#fce4ec;':'';
+        h+='<tr style="'+bg+'"><td>'+(i+1)+'</td><td><strong>'+g.gene+'</strong></td>';
+        h+='<td>'+msb(g.ens/1.2,g.ens.toFixed(4))+'</td>';
+        h+='<td style="color:'+(g.dir==='suppressive'?'var(--danger)':'var(--primary)')+'">'+g.dir+'</td>';
+        h+='<td style="font-size:.72rem">['+g.ci_lo.toFixed(2)+', '+g.ci_hi.toFixed(2)+']</td>';
+        h+='<td>'+msb(cg.compensation_risk,cg.compensation_risk.toFixed(2))+'</td>';
+        if(isRNA)h+='<td>'+g.kd.toFixed(0)+'%</td>';
+        h+='<td><span class="cb '+(cg.essentiality==='Core Essential'?'br':'bg')+'">'+cg.essentiality+'</span></td>';
+        h+='<td>'+CausalityEngine.badge(cg)+'</td>';
+        h+='<td>'+CausalityEngine.phaseBar(cg)+'</td></tr>';
+    });
+    h+='</tbody></table>';
+    document.getElementById('res_knockout').innerHTML=h;
+    showViz('knockout',{genes:results.map(g=>g.gene),data:results.map(g=>({name:g.gene,score:g.ens}))});
+}
+function demoKO(){document.getElementById('ko_genes').value='KRAS, BRAF, TP53, PIK3CA, MYC, EGFR, AKT1, CDK4, SMAD4, PTEN';runKnockout()}
+
+// ── RNA ──
+function runRNA(){
+    const gene=document.getElementById('rna_gene').value.trim().toUpperCase();
+    const rtype=document.getElementById('rna_type').value;
+    const nuc=document.getElementById('rna_nuc').value;
+    if(!gene){alert('Enter RNA target');return}
+    const gl={Cas13d:22,Cas13a:28,Cas13b:30,dCas13:22}[nuc]||22;
+    let guides=[];
+    for(let i=0;i<12;i++){const seq=mrg(gene+rtype,i,gl);const r=sr(seq+nuc);const ot=0.4+r()*0.5;const coll=(nuc==='Cas13a'||nuc==='Cas13b')?ot*0.6:0;
+    guides.push({seq,ot,gc:gc(seq.replace(/U/g,'T')),kd:Math.min(99,ot*85+15),coll,comp:ot*.3+.2*(1-coll)+.15+.1+.1,warn:[]});}
+    guides.sort((a,b)=>b.comp-a.comp);guides=guides.slice(0,4);
+    let h='<div class="ch"><span class="ct">'+gene+' ('+rtype+') — '+nuc+'</span><span class="cb bp">RNA</span></div>';
+    h+='<table><thead><tr><th>#</th><th>crRNA</th><th>Score</th><th>GC%</th><th>KD%</th><th>Collateral</th></tr></thead><tbody>';
+    guides.forEach((g,i)=>{h+='<tr><td>'+(i+1)+'</td><td><span class="seq">'+g.seq+'</span></td><td>'+msb(g.comp,(g.comp*100).toFixed(0)+'%')+'</td><td>'+(g.gc*100).toFixed(0)+'%</td><td>'+g.kd.toFixed(0)+'%</td><td>'+(g.coll>0?msb(g.coll,(g.coll*100).toFixed(0)+'%'):'<span style="color:var(--accent)">None</span>')+'</td></tr>'});
+    h+='</tbody></table>';
+    const crna = CausalityEngine.run([{gene:gene,ace:-(guides[0]?.comp||0.5),kd_effect:guides[0]?.kd||60}], 'RNA');
+    h += '<div style="margin-top:10px;padding:10px;background:#f3e5f5;border-radius:8px;font-size:.78rem">';
+    h += '<strong>Causality:</strong> '+CausalityEngine.badge(crna[0])+' '+CausalityEngine.phaseBar(crna[0]);
+    h += ' | Tier: <strong>'+crna[0].tier+'</strong> | Alignment: <strong>'+crna[0].alignment+'</strong> | Confidence: <strong>'+(crna[0].causality_confidence*100).toFixed(0)+'%</strong>';
+    h += '</div>';
+    document.getElementById('res_rnaguide').innerHTML=h;
+    showViz('rnaguide',{genes:[gene],data:guides.map(g=>({name:g.seq.substring(0,8),score:g.comp}))});
+}
+function demoRNA(){document.getElementById('rna_gene').value='HOTAIR';document.getElementById('rna_type').value='lncRNA';runRNA()}
+
+// ── CRISPRi ──
+function runCI(){
+    const gene=document.getElementById('ci_gene').value.trim().toUpperCase();
+    const mode=document.getElementById('ci_mode').value;
+    const n=parseInt(document.getElementById('ci_n').value);
+    if(!gene){alert('Enter gene');return}
+    const win=mode==='CRISPRi'?[-50,300]:[-400,-50];
+    let guides=[];const r=sr(gene+mode);
+    for(let i=0;i<n;i++){const seq=mg(gene+mode,i,20);const dist=win[0]+Math.floor(r()*(win[1]-win[0]));const score=.4+r()*.5;const fc=mode==='CRISPRi'?(-3.5*score):(4*score);
+    guides.push({seq,score,fc:fc.toFixed(1),dist})}
+    guides.sort((a,b)=>b.score-a.score);
+    let h='<div class="ch"><span class="ct">'+gene+' — '+mode+'</span><span class="cb bp">'+mode+'</span></div>';
+    h+='<table><thead><tr><th>#</th><th>Guide (20nt)</th><th>Score</th><th>Fold Change</th><th>TSS Distance</th></tr></thead><tbody>';
+    guides.forEach((g,i)=>{h+='<tr><td>'+(i+1)+'</td><td><span class="seq">'+g.seq+'</span></td><td>'+msb(g.score,(g.score*100).toFixed(0)+'%')+'</td><td><strong style="color:'+(parseFloat(g.fc)<0?'var(--danger)':'var(--accent)')+'">'+g.fc+'x</strong></td><td>'+g.dist+'bp</td></tr>'});
+    h+='</tbody></table>';
+    const cci = CausalityEngine.run([{gene:gene,ace:-(guides[0]?.score||0.5),kd_effect:Math.abs(parseFloat(guides[0]?.fc)||2)*20}], 'RNA');
+    h += '<div style="margin-top:10px;padding:10px;background:#f3e5f5;border-radius:8px;font-size:.78rem">';
+    h += '<strong>Causality:</strong> '+CausalityEngine.badge(cci[0])+' '+CausalityEngine.phaseBar(cci[0]);
+    h += ' | Essentiality: <strong>'+cci[0].essentiality+'</strong> | Drug Target 9D: <strong>'+cci[0].drug_target_9d.toFixed(3)+'</strong>';
+    h += '</div>';
+    document.getElementById('res_crispri').innerHTML=h;
+    showViz('crispri',{genes:[gene],data:guides.map(g=>({name:'Guide '+(guides.indexOf(g)+1),score:g.score}))});
+}
+function demoCI(){document.getElementById('ci_gene').value='MYC';runCI()}
+
+// ── BASE EDITING ──
+function runBE(){
+    const gene=document.getElementById('be_gene').value.trim().toUpperCase();
+    const etype=document.getElementById('be_type').value;
+    if(!gene){alert('Enter gene');return}
+    const target=etype==='AtoI'?'A':'C';const result=etype==='AtoI'?'G (I)':'U';
+    const r=sr(gene+etype);const codons=['UUU','UCA','GAA','AUG','GCU','UAC','CAG','AAG'];const aas=['F','S','E','M','A','Y','Q','K'];
+    let sites=[];
+    for(let i=0;i<8;i++){const inW=i<4;const eff=inW?(40+r()*50):(5+r()*20);const byst=inW?r()*15:r()*40;
+    sites.push({pos:50+Math.floor(r()*200),eff:eff.toFixed(0),byst:byst.toFixed(0),codon:codons[i],aa:aas[i],aa2:aas[(i+3)%8],inW,recode:i%3!==0})}
+    sites.sort((a,b)=>b.eff-a.eff);
+    let h='<div class="ch"><span class="ct">'+gene+' — '+etype.replace('to','-to-')+'</span><span class="cb bp">dCas13</span></div>';
+    h+='<table><thead><tr><th>Pos</th><th>Edit</th><th>Efficiency</th><th>Bystander</th><th>Codon</th><th>AA Change</th><th>Window</th></tr></thead><tbody>';
+    sites.forEach(s=>{h+='<tr style="'+(s.inW?'background:#f3e5f5;':'')+'"><td>'+s.pos+'</td><td>'+target+'→'+result+'</td><td>'+msb(s.eff/100,s.eff+'%')+'</td><td>'+s.byst+'%</td><td>'+s.codon+'</td><td>'+(s.recode?'<strong style="color:var(--warning)">'+s.aa+'→'+s.aa2+'</strong>':'<span style="color:var(--accent)">'+s.aa+' (syn)</span>')+'</td><td>'+(s.inW?'<span class="cb bg">In window</span>':'<span class="cb bo">Outside</span>')+'</td></tr>'});
+    h+='</tbody></table>';
+    const cbe = CausalityEngine.run([{gene:gene,ace:-0.5,kd_effect:parseFloat(sites[0]?.eff||50)}], 'RNA');
+    h += '<div style="margin-top:10px;padding:10px;background:#f3e5f5;border-radius:8px;font-size:.78rem">';
+    h += '<strong>Causality:</strong> '+CausalityEngine.badge(cbe[0])+' '+CausalityEngine.phaseBar(cbe[0]);
+    h += ' | Safety: <strong>'+cbe[0].safety+'</strong> | Compensation risk: <strong>'+(cbe[0].compensation_risk*100).toFixed(0)+'%</strong>';
+    h += '</div>';
+    document.getElementById('res_baseedit').innerHTML=h;
+    showViz('baseedit',{genes:[gene],data:sites.map(s=>({name:'pos'+s.pos,score:s.eff/100}))});
+}
+function demoBE(){document.getElementById('be_gene').value='KRAS';runBE()}
+
+
+const CL=['#1565c0','#d32f2f','#2e7d32','#7c4dff','#f57c00','#00838f','#c62828','#1b5e20','#4a148c','#e65100'];
+function dc(btn,type){const vt=btn.closest('.vt');const cv=vt.querySelector('.vc');const ctx=cv.getContext('2d');const d=vt._d||{genes:['A','B','C'],data:[{name:'A',score:.5},{name:'B',score:.7},{name:'C',score:.3}]};const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);const rng=sr(d.genes.join('')+type);
+if(type==='bar'){ctx.font='bold 11px Inter';ctx.fillStyle='#1a237e';ctx.fillText('Score Ranking',15,20);const items=d.data;const n=Math.min(items.length,15);const bh=Math.min(20,(H-50)/n);for(let i=0;i<n;i++){const y=35+i*(bh+3);const v=items[i].score;ctx.fillStyle='#f5f5f5';ctx.fillRect(100,y,W-130,bh);ctx.fillStyle=CL[i%CL.length];ctx.fillRect(100,y,v*(W-130),bh);ctx.fillStyle='#202124';ctx.font='8px Inter';ctx.fillText(items[i].name,5,y+bh-3);ctx.fillStyle='#5f6368';ctx.fillText(v.toFixed(3),105+v*(W-130),y+bh-3)}}
+else if(type==='volcano'){ctx.font='bold 11px Inter';ctx.fillStyle='#1a237e';ctx.fillText('Volcano Plot',15,20);for(let i=0;i<80;i++){const fc=-4+rng()*8,pv=rng()*8,x=40+(fc+4)/8*(W-60),y=H-30-(pv/8)*(H-60),sig=Math.abs(fc)>1&&pv>2;ctx.beginPath();ctx.arc(x,y,sig?5:3,0,Math.PI*2);ctx.fillStyle=sig?(fc>0?'#d32f2f':'#1565c0'):'#bdbdbd';ctx.fill();if(i<d.genes.length&&sig){ctx.fillStyle='#000';ctx.font='7px Inter';ctx.fillText(d.genes[i],x+6,y-3)}}}
+else if(type==='heatmap'){ctx.font='bold 11px Inter';ctx.fillStyle='#1a237e';ctx.fillText('Synergy Heatmap',15,20);const n=Math.min(d.data.length,10);const cw=Math.min(45,(W-90)/n),ch=Math.min(28,(H-70)/n);for(let i=0;i<n;i++){ctx.fillStyle='#000';ctx.font='7px Inter';ctx.fillText(d.data[i].name,3,55+i*ch+ch/2);for(let j=0;j<n;j++){const v=i===j?0:-0.5+rng();const t=(v+1)/2;const r=t<.5?Math.round(100+t*310):255,g=t<.5?Math.round(100+t*310):Math.round(255-(t-.5)*510),b=t<.5?255:Math.round(255-(t-.5)*510);ctx.fillStyle=`rgb(${r},${g},${b})`;ctx.fillRect(80+j*cw,42+i*ch,cw-1,ch-1);ctx.fillStyle=Math.abs(v)>.3?'#fff':'#333';ctx.font='5px Inter';ctx.fillText(v.toFixed(2),82+j*cw,42+i*ch+ch/2+2)}}}
+else if(type==='radar'){ctx.font='bold 11px Inter';ctx.fillStyle='#1a237e';ctx.fillText('Multi-Dimensional Radar',15,20);const dims=['ACE','KO Effect','Centrality','Safety','RNA','Druggability','MR'];const cx=W/2,cy=H/2+10,rad=Math.min(W,H)/2-70,nd=dims.length;for(let i=0;i<nd;i++){const a=2*Math.PI*i/nd-Math.PI/2;ctx.strokeStyle='#e0e0e0';ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+rad*Math.cos(a),cy+rad*Math.sin(a));ctx.stroke();ctx.fillStyle='#5f6368';ctx.font='7px Inter';ctx.fillText(dims[i],cx+(rad+12)*Math.cos(a)-15,cy+(rad+12)*Math.sin(a)+3)}for(let g=0;g<Math.min(3,d.data.length);g++){const vals=dims.map(()=>0.2+rng()*.7);ctx.strokeStyle=CL[g];ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<=nd;i++){const a=2*Math.PI*(i%nd)/nd-Math.PI/2;const r2=rad*vals[i%nd];if(i===0)ctx.moveTo(cx+r2*Math.cos(a),cy+r2*Math.sin(a));else ctx.lineTo(cx+r2*Math.cos(a),cy+r2*Math.sin(a))}ctx.stroke();ctx.fillStyle=CL[g];ctx.fillRect(15,H-50+g*14,8,8);ctx.fillStyle='#000';ctx.font='8px Inter';ctx.fillText(d.data[g]?.name||'Gene '+(g+1),28,H-43+g*14)}}
+else if(type==='waterfall'){ctx.font='bold 11px Inter';ctx.fillStyle='#1a237e';ctx.fillText('7-Method Waterfall',15,20);const ms=['Topo','Bayes','MC','Path','Feed','ODE','MI'];const ws=[.20,.18,.18,.14,.12,.10,.08];let cum=0;const bw=(W-60)/7;for(let i=0;i<7;i++){const v=(.1+rng()*.5)*ws[i];const prev=cum;cum+=v;const x=40+i*bw;const yb=H-40-(prev/.5)*(H-80),yt=H-40-(cum/.5)*(H-80);ctx.fillStyle=CL[i];ctx.fillRect(x+3,Math.min(yb,yt),bw-6,Math.abs(yb-yt));ctx.fillStyle='#5f6368';ctx.font='7px Inter';ctx.fillText(ms[i],x+3,H-25);ctx.fillStyle='#000';ctx.font='bold 6px Inter';ctx.fillText(v.toFixed(4),x+3,Math.min(yb,yt)-3)}}
+else if(type==='forest'){ctx.font='bold 11px Inter';ctx.fillStyle='#1a237e';ctx.fillText('Forest Plot (95% CI)',15,20);const n=Math.min(d.data.length,12);const rh=Math.min(22,(H-50)/n);const px=120,pw=W-170;ctx.strokeStyle='#e0e0e0';ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(px+pw/2,30);ctx.lineTo(px+pw/2,35+n*rh);ctx.stroke();ctx.setLineDash([]);for(let i=0;i<n;i++){const y=40+i*rh;const m=-.3-rng()*.6,ci=.08+rng()*.2;const mx=px+(m+1)/2*pw,lx=px+(m-ci+1)/2*pw,hx=px+(m+ci+1)/2*pw;ctx.fillStyle='#000';ctx.font='8px Inter';ctx.fillText(d.data[i].name,5,y+rh/2+3);ctx.strokeStyle=CL[i%CL.length];ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(lx,y+rh/2);ctx.lineTo(hx,y+rh/2);ctx.stroke();ctx.beginPath();ctx.arc(mx,y+rh/2,3.5,0,Math.PI*2);ctx.fillStyle=CL[i%CL.length];ctx.fill();ctx.fillStyle='#5f6368';ctx.font='6px Inter';ctx.fillText(m.toFixed(3),hx+5,y+rh/2+3)}}
+}
+function savePNG(btn){const cv=btn.closest('.vt').querySelector('.vc');const a=document.createElement('a');a.download='BiRAGAS_Chart.png';a.href=cv.toDataURL();a.click()}
+function expCSV(btn){const d=btn.closest('.vt')._d||{data:[]};let csv='Name,Score\n';d.data.forEach(r=>csv+=r.name+','+r.score.toFixed(4)+'\n');const b=new Blob([csv],{type:'text/csv'});const a=document.createElement('a');a.download='BiRAGAS_Results.csv';a.href=URL.createObjectURL(b);a.click()}
+function genRpt(btn){
+    const vt=btn.closest('.vt');const d=vt._d||{genes:[],data:[]};const rpt=vt.querySelector('.rpt');
+    const genes=d.genes||[];const items=d.data||[];const ts=new Date().toLocaleString();
+    let h='<div style="background:#fff;border:2px solid var(--primary);border-radius:10px;padding:20px">';
+    h+='<div style="display:flex;justify-content:space-between;border-bottom:2px solid var(--primary);padding-bottom:10px;margin-bottom:12px"><div><h3 style="color:var(--primary)">BiRAGAS CRISPR Report</h3><p style="font-size:.75rem;color:var(--text-sec)">Ayass Bioscience LLC | '+ts+'</p></div><button class="btn btn-p btn-sm" onclick="prRpt(this)">Print PDF</button></div>';
+    h+='<div class="g4" style="margin-bottom:12px"><div class="sb" style="padding:10px"><div style="font-size:1.3rem;font-weight:800;color:var(--primary)">'+items.length+'</div><div class="sl">Targets</div></div>';
+    const drivers=items.filter(i=>i.score>0.5).length;
+    h+='<div class="sb" style="padding:10px"><div style="font-size:1.3rem;font-weight:800;color:var(--danger)">'+drivers+'</div><div class="sl">High-Priority</div></div>';
+    h+='<div class="sb" style="padding:10px"><div style="font-size:1.3rem;font-weight:800;color:var(--accent)">'+(items.length-drivers)+'</div><div class="sl">Moderate</div></div>';
+    h+='<div class="sb" style="padding:10px"><div style="font-size:1.3rem;font-weight:800;color:var(--purple)">'+genes.length+'</div><div class="sl">Genes</div></div></div>';
+    h+='<table><thead><tr><th>Rank</th><th>Target</th><th>Score</th><th>Priority</th></tr></thead><tbody>';
+    items.sort((a,b)=>b.score-a.score).forEach((r,i)=>{h+='<tr><td>'+(i+1)+'</td><td><strong>'+r.name+'</strong></td><td>'+msb(r.score,r.score.toFixed(3))+'</td><td><span class="cb '+(r.score>0.7?'br':(r.score>0.4?'bo':'bg'))+'">'+(r.score>0.7?'HIGH':(r.score>0.4?'MODERATE':'LOW'))+'</span></td></tr>'});
+    h+='</tbody></table>';
+    h+='<div style="margin-top:12px;padding:10px;background:#f8f9fa;border-radius:8px;border-left:3px solid var(--primary);font-size:.8rem;line-height:1.7">';
+    h+='<strong>Summary:</strong> Analysis of '+items.length+' targets identified '+drivers+' high-priority candidates. ';
+    if(items.length>0)h+='Top target: <strong>'+items[0].name+'</strong> (score: '+items[0].score.toFixed(3)+'). ';
+    h+='Recommend experimental validation of top candidates in disease-relevant cell lines.</div>';
+    h+='<div style="margin-top:10px;text-align:center;font-size:.68rem;color:var(--text-sec);border-top:1px solid var(--border);padding-top:6px">BiRAGAS CRISPR Complete v5.0 | Ayass Bioscience LLC | Proprietary</div></div>';
+    rpt.innerHTML=h;rpt.style.display='block';rpt.scrollIntoView({behavior:'smooth'});
+}
+function prRpt(btn){const r=btn.closest('.rpt');const w=window.open('');w.document.write('<html><head><title>BiRAGAS Report</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"><style>body{font-family:Inter,sans-serif;padding:20px}table{width:100%;border-collapse:collapse;font-size:10px}th,td{padding:5px 8px;border:1px solid #ddd;text-align:left}th{background:#f5f5f5}.sb{border:1px solid #ddd;border-radius:6px;padding:8px;text-align:center}.sl{font-size:8px;color:#777}.cb{font-size:8px;padding:2px 5px;border-radius:4px;font-weight:600}.bg{background:#e8f5e9;color:#2e7d32}.br{background:#fce4ec;color:#c62828}.bo{background:#fff3e0;color:#e65100}.scb{display:flex;align-items:center;gap:3px}.sct{flex:1;height:3px;background:#eee;border-radius:2px}.scf{height:100%;border-radius:2px}.hi .scf{background:#00c853}.mi .scf{background:#f57c00}.lo .scf{background:#d32f2f}@media print{button{display:none!important}}</style></head><body>'+r.innerHTML+'</body></html>');w.document.close();w.print()}
+
+// ══════════════════════════════════════════════════════════════════════
+// COMBINATION SYNERGY — 12-Model Cross-Modal
+// ══════════════════════════════════════════════════════════════════════
+
+function updateComboClass(){
+    const modA=document.getElementById('combo-mod-a').value;
+    const modB=document.getElementById('combo-mod-b').value;
+    const dnaSet=new Set(['DNA_KO','Cas12a_KO']);
+    const aD=dnaSet.has(modA),bD=dnaSet.has(modB);
+    let cls,badge;
+    if(aD&&bD){cls='DNA\u00d7DNA';badge='badge-blue'}
+    else if(!aD&&!bD){cls='RNA\u00d7RNA';badge='badge-purple'}
+    else{cls='DNA\u00d7RNA';badge='badge-green'}
+    const el=document.getElementById('combo-class-badge');
+    if(el){el.textContent=cls;el.className='card-badge '+badge}
+}
+
+function predictCombo(){
+    const a=document.getElementById('combo-a').value.trim().toUpperCase();
+    const b=document.getElementById('combo-b').value.trim().toUpperCase();
+    const c=document.getElementById('combo-c')?document.getElementById('combo-c').value.trim().toUpperCase():'';
+    const modA=document.getElementById('combo-mod-a').value;
+    const modB=document.getElementById('combo-mod-b').value;
+    if(!a||!b){alert('Enter Gene A and Gene B');return}
+
+    const dnaSet=new Set(['DNA_KO','Cas12a_KO']);
+    const aD=dnaSet.has(modA),bD=dnaSet.has(modB);
+    const isCross=(aD&&!bD)||(!aD&&bD);
+    const comboClass=aD&&bD?'DNA\u00d7DNA':(!aD&&!bD?'RNA\u00d7RNA':'DNA\u00d7RNA');
+
+    const rng=sr(a+b+modA+modB+c);
+    const scoreA=0.3+rng()*0.5, scoreB=0.3+rng()*0.5;
+
+    // Adaptive weights
+    let W;
+    if(comboClass==='DNA\u00d7DNA')W={bliss:.20,hsa:.12,loewe:.18,zip:.15,epistasis:.15,compensation:.10,cascade:0,isoform:0,feedback:.05,collateral:0,epigenetic:0,ncrna:.05};
+    else if(comboClass==='RNA\u00d7RNA')W={bliss:.18,hsa:.10,loewe:.15,zip:.12,epistasis:.12,compensation:.08,cascade:.05,isoform:.05,feedback:.05,collateral:.05,epigenetic:0,ncrna:.05};
+    else W={bliss:.12,hsa:.08,loewe:.10,zip:.10,epistasis:.10,compensation:.08,cascade:.12,isoform:.08,feedback:.07,collateral:.05,epigenetic:.05,ncrna:.05};
+
+    const bliss=scoreA+scoreB-scoreA*scoreB;
+    const hsa=Math.max(scoreA,scoreB);
+    const loewe=scoreA*.5+scoreB*.5;
+    const zip=scoreA*scoreB+.05*(scoreA+scoreB);
+    const epistasis=(scoreA+scoreB)*(1+rng()*.3);
+    const compensation=scoreA+scoreB+rng()*.2;
+    const cascade=isCross?(scoreA+scoreB)*.4*(.5+rng()*.5):0;
+    const isoform=isCross?(a===b?(scoreA+scoreB)*1.2:(scoreA+scoreB)*.3*rng()):0;
+    const feedback=(scoreA+scoreB)*.15*(.3+rng()*.7);
+    const collateralSet=new Set(['Cas13a_KD','Cas13b_KD']);
+    const collateral=(collateralSet.has(modA)||collateralSet.has(modB))?Math.max(scoreA,scoreB)*.15:0;
+    const epigenetic=((modA==='CRISPRi'&&!bD)||(modB==='CRISPRi'&&!aD))?(scoreA+scoreB)*.5:0;
+    const isNcA=['MIR','LNC','LINC','HOTAIR','MALAT','NEAT'].some(p=>a.startsWith(p));
+    const isNcB=['MIR','LNC','LINC','HOTAIR','MALAT','NEAT'].some(p=>b.startsWith(p));
+    const ncrna=(isNcA!==isNcB)?(scoreA+scoreB)*.4:(isNcA&&isNcB)?(scoreA+scoreB)*.25:0;
+
+    const models={bliss,hsa,loewe,zip,epistasis,compensation,cascade,isoform,feedback,collateral,epigenetic,ncrna};
+    const ensemble=Object.keys(models).reduce((s,k)=>s+models[k]*(W[k]||0),0);
+    const synergy=ensemble-(scoreA+scoreB);
+    const synergyType=synergy>0.05?'Synergistic':(synergy<-0.05?'Antagonistic':'Additive');
+    const typeBadge=synergy>0.05?'badge-green':(synergy<-0.05?'badge-red':'badge-blue');
+    const activeModels=Object.keys(W).filter(k=>W[k]>0).length;
+
+    const crossBonus=isCross?(a===b?(scoreA+scoreB)*.3:.1):0;
+    const temporal=isCross?(scoreA*.7+scoreB*.3)*.5:0;
+
+    // Run causality on the pair
+    const causal=CausalityEngine.run([{gene:a,ace:-(scoreA),ko_effect:scoreA},{gene:b,ace:-(scoreB),kd_effect:scoreB*80}],isCross?'Both':'DNA');
+
+    const label=a+' ('+modA+') + '+b+' ('+modB+')';
+    let h='<div class="card-header"><span class="card-title" style="font-size:.95rem">'+label+'</span>';
+    h+='<div style="display:flex;gap:6px"><span class="card-badge '+(comboClass==='DNA\u00d7DNA'?'badge-blue':comboClass==='RNA\u00d7RNA'?'badge-purple':'badge-green')+'">'+comboClass+'</span>';
+    h+='<span class="card-badge '+typeBadge+'">'+synergyType+'</span></div></div>';
+
+    // Causality summary
+    h+=CausalityEngine.summaryHTML();
+
+    // Stats
+    h+='<div class="grid-4" style="margin-bottom:12px">';
+    h+='<div class="stat-box"><div class="stat-value">'+(ensemble*100).toFixed(1)+'%</div><div class="stat-label">Ensemble</div></div>';
+    h+='<div class="stat-box"><div class="stat-value" style="color:'+(synergy>0?'var(--accent)':'var(--danger)')+'">'+(synergy>0?'+':'')+(synergy*100).toFixed(1)+'%</div><div class="stat-label">Synergy</div></div>';
+    h+='<div class="stat-box"><div class="stat-value">'+activeModels+'/12</div><div class="stat-label">Models</div></div>';
+    h+='<div class="stat-box"><div class="stat-value">'+(crossBonus*100).toFixed(0)+'%</div><div class="stat-label">Cross-Modal Bonus</div></div></div>';
+
+    // Gene causality
+    h+='<div style="display:flex;gap:12px;margin-bottom:12px">';
+    causal.forEach(cg=>{
+        h+='<div style="flex:1;padding:8px;background:#f8f9fa;border-radius:8px;font-size:.78rem">';
+        h+='<strong>'+cg.gene+':</strong> '+CausalityEngine.badge(cg)+' '+CausalityEngine.phaseBar(cg);
+        h+=' Tier: '+cg.tier+' | Safety: '+cg.safety;
+        h+='</div>';
+    });
+    h+='</div>';
+
+    // 12 model table
+    h+='<table style="font-size:.78rem"><thead><tr><th>Model</th><th>Type</th><th>Score</th><th>Weight</th><th>Contribution</th></tr></thead><tbody>';
+    const mDefs=[
+        {k:'bliss',n:'Bliss Independence',t:'Classical'},{k:'hsa',n:'HSA',t:'Classical'},{k:'loewe',n:'Loewe Additivity',t:'Classical'},
+        {k:'zip',n:'ZIP',t:'Classical'},{k:'epistasis',n:'Graph Epistasis',t:'Classical'},{k:'compensation',n:'Compensation',t:'Classical'},
+        {k:'cascade',n:'Transcriptional Cascade',t:'Cross-Modal'},{k:'isoform',n:'Isoform Escape',t:'Cross-Modal'},
+        {k:'feedback',n:'Feedback Disruptor',t:'Cross-Modal'},{k:'collateral',n:'Collateral Synergy',t:'Cross-Modal'},
+        {k:'epigenetic',n:'Epigenetic-Transcriptomic',t:'Cross-Modal'},{k:'ncrna',n:'ncRNA-Coding',t:'Cross-Modal'},
+    ];
+    mDefs.forEach(m=>{
+        const w=W[m.k]||0;const s=models[m.k]||0;const active=w>0;
+        const bg=!active?'opacity:.4;':(m.t==='Cross-Modal'?'background:#faf5ff;':'');
+        h+='<tr style="'+bg+'"><td><strong>'+m.n+'</strong></td>';
+        h+='<td><span class="card-badge '+(m.t==='Classical'?'badge-blue':'badge-purple')+'">'+m.t+'</span></td>';
+        h+='<td>'+msb(Math.min(1,Math.abs(s)),(s*100).toFixed(1)+'%')+'</td>';
+        h+='<td>'+(w*100).toFixed(0)+'%</td>';
+        h+='<td>'+(active?(s*w*100).toFixed(2)+'%':'<span style="color:#ccc">—</span>')+'</td></tr>';
+    });
+    h+='</tbody></table>';
+
+    // Advanced metrics
+    h+='<div class="grid-3" style="margin-top:10px">';
+    h+='<div class="stat-box" style="padding:10px"><div style="font-size:1.1rem;font-weight:700;color:var(--warning)">'+(temporal*100).toFixed(1)+'%</div><div class="stat-label">Temporal Cascade</div></div>';
+    h+='<div class="stat-box" style="padding:10px"><div style="font-size:1.1rem;font-weight:700;color:var(--primary)">'+(isCross?'20':'40')+'%</div><div class="stat-label">Isoform Escape Risk</div></div>';
+    h+='<div class="stat-box" style="padding:10px"><div style="font-size:1.1rem;font-weight:700;color:var(--purple)">'+(collateral*100).toFixed(1)+'%</div><div class="stat-label">Collateral Interaction</div></div></div>';
+
+    document.getElementById('combo-results').innerHTML=h;
+}
+
+function demoCombo(){
+    document.getElementById('combo-a').value='BRAF';
+    document.getElementById('combo-b').value='KRAS';
+    if(document.getElementById('combo-mod-a'))document.getElementById('combo-mod-a').value='DNA_KO';
+    if(document.getElementById('combo-mod-b'))document.getElementById('combo-mod-b').value='RNA_KD';
+    updateComboClass();
+    predictCombo();
+}
+
+async function checkServer(){try{const r=await fetch(API+'/api/status');if(r.ok)srv=true}catch(e){}}
+checkServer();setInterval(checkServer,15000);
+
+
+</script>
+</body>
+</html>

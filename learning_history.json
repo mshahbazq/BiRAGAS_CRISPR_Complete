@@ -1,0 +1,29 @@
+{
+  "runs": [
+    {
+      "run_id": "7a585e6b-0a4",
+      "disease": "Lupus",
+      "timestamp": "2026-03-25T14:06:02.712300+00:00",
+      "durations": {
+        "phase_1": 0.605
+      },
+      "dag_nodes": "DiGraph with 0 nodes and 0 edges",
+      "dag_edges": 0,
+      "dag_density": 0.0,
+      "dag_max_depth": 0,
+      "tier1_count": 0,
+      "confidence_mean": 0.0,
+      "confidence_min": 0.0,
+      "confidence_max": 0.0,
+      "hallucinations_detected": 0,
+      "hallucination_rate": 0.0,
+      "corrections_applied": 0,
+      "correction_types": {},
+      "stress_test_passed": false,
+      "stress_test_scenarios_passed": 0,
+      "stress_test_scenarios_total": 0,
+      "total_duration": 0.608
+    }
+  ],
+  "updated": "2026-03-25T14:06:03.320287+00:00"
+}
