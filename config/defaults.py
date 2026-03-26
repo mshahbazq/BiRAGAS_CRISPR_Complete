@@ -28,7 +28,7 @@ DEFAULT_CONFIG = {
 
     # Knockout Engine
     'knockout': {
-        'mc_samples': 1000,
+        'mc_samples': 200  # Optimized: was 1000,
         'propagation_alpha': 0.15,
         'methods': ['topological', 'bayesian', 'monte_carlo',
                      'pathway', 'feedback', 'ode', 'mutual_info'],
