@@ -64,6 +64,7 @@ Scale:
 
 import logging
 import time
+import networkx as nx
 from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger("biragas_crispr.causality.full_integrator")
@@ -300,9 +301,12 @@ class FullCausalityIntegrator:
 
     def _phase2_centrality(self, dag):
         """CRISPR-weighted centrality boost."""
-        import networkx as nx
         try:
-            bc = nx.betweenness_centrality(dag, weight='weight')
+            # OPTIMIZATION: Approximate for large graphs
+            if dag.number_of_nodes() > 500:
+                bc = nx.betweenness_centrality(dag, weight='weight', k=min(100, dag.number_of_nodes()))
+            else:
+                bc = nx.betweenness_centrality(dag, weight='weight')
             for node, cent in bc.items():
                 dag.nodes[node]['betweenness_centrality'] = cent
                 ace = abs(dag.nodes[node].get('perturbation_ace', 0))
@@ -382,7 +386,6 @@ class FullCausalityIntegrator:
 
     def _phase3_confounding(self, dag):
         """Detect potential confounding structures."""
-        import networkx as nx
         confounded = 0
         for node in dag.nodes():
             parents = list(dag.predecessors(node))
@@ -657,7 +660,6 @@ class FullCausalityIntegrator:
 
     def _phase6_motifs(self, dag):
         """Validate conserved network motifs with CRISPR evidence."""
-        import networkx as nx
         motifs = {'feed_forward': 0, 'cascades': 0}
         for node in dag.nodes():
             succs = list(dag.successors(node))
