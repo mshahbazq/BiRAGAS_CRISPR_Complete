@@ -212,19 +212,22 @@ class MegaScaleEngine:
             return result
 
     def _precompute_knockouts(self, verbose: bool = True):
-        """Pre-compute knockout effect for all regulatory nodes (O(n) lookups)."""
+        """Pre-compute knockout effect for all regulatory nodes (VECTORIZED)."""
         n_reg = len(self._reg_indices)
         self._ko_scores = np.zeros(n_reg)
 
-        for idx, reg_i in enumerate(self._reg_indices):
-            # Knockout effect = sum of influence on trait nodes
-            effect = 0.0
-            for trait_i in self._trait_indices:
-                if SCIPY_AVAILABLE and sparse.issparse(self._influence):
-                    effect += abs(self._influence[reg_i, trait_i])
-                else:
-                    effect += abs(self._influence[reg_i][trait_i])
-            self._ko_scores[idx] = effect
+        # OPTIMIZATION: Vectorized computation instead of nested loops
+        if self._trait_indices and self._reg_indices:
+            if SCIPY_AVAILABLE and sparse.issparse(self._influence):
+                # Extract submatrix: reg_nodes × trait_nodes, then sum abs values
+                for idx, reg_i in enumerate(self._reg_indices):
+                    row = self._influence[reg_i, :].toarray().flatten() if hasattr(self._influence[reg_i, :], 'toarray') else np.array(self._influence[reg_i, :]).flatten()
+                    self._ko_scores[idx] = np.abs(row[self._trait_indices]).sum()
+            else:
+                # Dense: use numpy indexing
+                inf_array = np.array(self._influence) if not isinstance(self._influence, np.ndarray) else self._influence
+                for idx, reg_i in enumerate(self._reg_indices):
+                    self._ko_scores[idx] = np.abs(inf_array[reg_i, self._trait_indices]).sum()
 
         if verbose:
             logger.info(f"Pre-computed {n_reg} knockout scores")

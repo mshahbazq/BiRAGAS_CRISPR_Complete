@@ -51,7 +51,9 @@ import random
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
+import networkx as nx
 import numpy as np
+import itertools
 
 logger = logging.getLogger("biragas_crispr.core.combination")
 
@@ -459,7 +461,6 @@ class CombinationEngine:
 
     def _zip(self, dag, gene_a: str, gene_b: str, a: float, b: float) -> float:
         """Model 4: Zero Interaction Potency with network proximity."""
-        import networkx as nx
         zip_base = a * b
         try:
             if dag.has_node(gene_a) and dag.has_node(gene_b):
@@ -473,7 +474,6 @@ class CombinationEngine:
 
     def _graph_epistasis(self, dag, gene_a: str, gene_b: str, a: float, b: float) -> float:
         """Model 5: DAG-structure epistasis."""
-        import networkx as nx
         desc_a = set(nx.descendants(dag, gene_a)) if gene_a in dag else set()
         desc_b = set(nx.descendants(dag, gene_b)) if gene_b in dag else set()
         shared = desc_a & desc_b
@@ -488,7 +488,6 @@ class CombinationEngine:
 
     def _compensation_blocking(self, dag, gene_a: str, gene_b: str, a: float, b: float) -> float:
         """Model 6: Compensation pathway blocking."""
-        import networkx as nx
         block = 0.0
         for ko, blocker in [(gene_a, gene_b), (gene_b, gene_a)]:
             if ko not in dag:
@@ -521,7 +520,6 @@ class CombinationEngine:
 
         # Check if DNA gene is upstream regulator of RNA gene's target
         if dna_gene in dag and rna_gene in dag:
-            import networkx as nx
             try:
                 if nx.has_path(dag, dna_gene, rna_gene):
                     path_len = nx.shortest_path_length(dag, dna_gene, rna_gene)
@@ -563,7 +561,6 @@ class CombinationEngine:
     def _feedback_loop_disruptor(self, dag, gene_a, gene_b, mod_a, mod_b, a, b) -> float:
         """Model 9: Feedback loop disruptor — KO upstream DNA + KD feedback RNA.
         Breaks regulatory feedback loops that maintain disease state."""
-        import networkx as nx
 
         if gene_a not in dag or gene_b not in dag:
             return 0.0
@@ -571,7 +568,7 @@ class CombinationEngine:
         disrupted = 0.0
         try:
             # Find cycles involving either gene
-            for cycle in nx.simple_cycles(dag):
+            for cycle in itertools.islice(nx.simple_cycles(dag), 50):  # Limit cycles
                 if len(cycle) > 6:
                     continue
                 a_in = gene_a in cycle
@@ -695,7 +692,6 @@ class CombinationEngine:
 
         # Genes in same complex/pathway at different levels
         elif gene_a in dag and gene_b in dag:
-            import networkx as nx
             try:
                 if nx.has_path(dag.to_undirected(), gene_a, gene_b):
                     dist = nx.shortest_path_length(dag.to_undirected(), gene_a, gene_b)
@@ -741,7 +737,6 @@ class CombinationEngine:
 
         # Boost if targeting sequential steps in same pathway
         if dna_gene in dag and rna_gene in dag:
-            import networkx as nx
             try:
                 if nx.has_path(dag, dna_gene, rna_gene):
                     temporal *= 1.5
@@ -925,7 +920,6 @@ class CombinationEngine:
         return pathways
 
     def _shared_downstream_count(self, dag, genes: List[str]) -> int:
-        import networkx as nx
         desc_sets = []
         for g in genes:
             if g in dag:

@@ -22,7 +22,10 @@ import random
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
+import networkx as nx
 import numpy as np
+import collections
+import itertools
 
 logger = logging.getLogger("biragas_crispr.core.knockout")
 
@@ -81,7 +84,7 @@ class KnockoutEngine:
     def __init__(self, config: Optional[Dict] = None):
         self._config = config or {}
         self._weights = dict(DEFAULT_WEIGHTS)
-        self._mc_samples = self._config.get('mc_samples', 1000)
+        self._mc_samples = self._config.get('mc_samples', 200)  # Optimized: was 1000
         self._alpha = self._config.get('propagation_alpha', 0.15)
         self._results_cache = {}
         logger.info("KnockoutEngine v2.0 initialized (7-method ensemble)")
@@ -92,7 +95,6 @@ class KnockoutEngine:
         Predict knockout effects for all genes in the DAG.
         For 19,169 genes → 210,859 configs.
         """
-        import networkx as nx
 
         regulatory = gene_list or [
             n for n in dag.nodes()
@@ -126,7 +128,6 @@ class KnockoutEngine:
 
     def predict_one(self, dag, gene: str) -> KnockoutResult:
         """Predict knockout effect for a single gene using 7-method ensemble."""
-        import networkx as nx
 
         if gene not in dag:
             return KnockoutResult(gene=gene, direction="not_in_dag")
@@ -202,7 +203,6 @@ class KnockoutEngine:
     def _topo_propagate(self, dag, gene: str) -> float:
         """Method 1: Pearl's do-calculus topological propagation.
         Remove incoming edges to gene (do-intervention), propagate forward."""
-        import networkx as nx
 
         mutilated = dag.copy()
         for parent in list(mutilated.predecessors(gene)):
@@ -213,7 +213,7 @@ class KnockoutEngine:
         queue = [(gene, 1.0)]
 
         while queue:
-            node, strength = queue.pop(0)
+            node, strength = queue.popleft()  # O(1)
             if node in visited or abs(strength) < 0.001:
                 continue
             visited.add(node)
@@ -230,10 +230,9 @@ class KnockoutEngine:
 
     def _bayes_propagate(self, dag, gene: str) -> float:
         """Method 2: Noisy-OR Bayesian network propagation."""
-        import networkx as nx
 
         try:
-            paths = list(nx.all_simple_paths(dag, gene, [
+            paths = list(itertools.islice(nx.all_simple_paths(dag, gene, [
                 n for n in dag.nodes() if dag.nodes[n].get('layer') == 'trait'
             ], cutoff=6))
         except (nx.NetworkXError, nx.NodeNotFound):
@@ -265,7 +264,6 @@ class KnockoutEngine:
 
     def _mc_propagate(self, dag, gene: str) -> Tuple[float, float, float]:
         """Method 3: Monte Carlo stochastic simulation with CI."""
-        import networkx as nx
 
         results = []
         trait_nodes = [n for n in dag.nodes() if dag.nodes[n].get('layer') == 'trait']
@@ -275,7 +273,7 @@ class KnockoutEngine:
             propagated = set()
             effect = 0.0
 
-            queue = list(dag.successors(gene))
+            queue = collections.deque(dag.successors(gene))  # O(1) popleft vs O(n) pop(0)
             random.shuffle(queue)
 
             for _ in range(50):  # Max propagation depth
@@ -309,7 +307,6 @@ class KnockoutEngine:
 
     def _pathway_propagate(self, dag, gene: str) -> float:
         """Method 4: Pathway-specific decay propagation."""
-        import networkx as nx
 
         effect = 0.0
         for succ in dag.successors(gene):
@@ -343,13 +340,12 @@ class KnockoutEngine:
 
     def _feedback_propagate(self, dag, gene: str) -> float:
         """Method 5: Feedback loop and compensatory mechanism adjustment."""
-        import networkx as nx
 
         base_effect = self._topo_propagate(dag, gene)
 
         # Detect feedback loops involving this gene
         try:
-            cycles = [c for c in nx.simple_cycles(dag) if gene in c and len(c) <= 5]
+            cycles = [c for c in itertools.islice(nx.simple_cycles(dag), 100) if gene in c and len(c) <= 5]  # Limit to 100 cycles
         except Exception:
             cycles = []
 
@@ -377,7 +373,6 @@ class KnockoutEngine:
 
     def _ode_propagate(self, dag, gene: str) -> float:
         """Method 6: ODE-inspired dynamic propagation (Euler method)."""
-        import networkx as nx
 
         nodes = list(dag.nodes())
         n = len(nodes)
@@ -418,10 +413,13 @@ class KnockoutEngine:
     def _mi_propagate(self, dag, gene: str) -> float:
         """Method 7: Mutual Information scoring.
         Estimates information flow disruption from knockout."""
-        import networkx as nx
 
         # Compute betweenness centrality as proxy for information flow
         try:
+            # OPTIMIZATION: Use approximate centrality for large graphs
+        if dag.number_of_nodes() > 500:
+            bc = nx.betweenness_centrality(dag, weight='weight', k=min(100, dag.number_of_nodes()))
+        else:
             bc = nx.betweenness_centrality(dag, weight='weight')
         except Exception:
             bc = {n: 0.0 for n in dag.nodes()}
@@ -430,9 +428,9 @@ class KnockoutEngine:
 
         # Information disruption = centrality × downstream connectivity
         downstream = set()
-        queue = list(dag.successors(gene))
+        queue = collections.deque(dag.successors(gene))  # O(1) popleft vs O(n) pop(0)
         while queue:
-            node = queue.pop(0)
+            node = queue.popleft()  # O(1)
             if node not in downstream:
                 downstream.add(node)
                 queue.extend(dag.successors(node))
