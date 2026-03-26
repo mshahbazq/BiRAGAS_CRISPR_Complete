@@ -175,8 +175,7 @@ class MasterOrchestrator:
         if self.config.output_dir:
             self._save_outputs(report)
 
-        # self.learning_engine.end_run(notes=f"Completed in {total_duration:.1f}s")
-        self.learning_engine.end_run()
+        self.learning_engine.end_run(notes=f"Completed in {total_duration:.1f}s")
 
         logger.info("=" * 70)
         logger.info(f"Pipeline Complete: {total_duration:.1f}s")
