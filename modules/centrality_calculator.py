@@ -106,7 +106,11 @@ class CentralityCalculator:
 
     def _calculate_betweenness(self, dag: nx.DiGraph) -> None:
         """Probabilistic betweenness centrality using distance weights."""
-        betweenness = nx.betweenness_centrality(dag, weight='distance', normalized=True)
+        # OPTIMIZATION: Approximate for large graphs (>500 nodes)
+        if dag.number_of_nodes() > 500:
+            betweenness = nx.betweenness_centrality(dag, weight='distance', normalized=True, k=min(100, dag.number_of_nodes()))
+        else:
+            betweenness = nx.betweenness_centrality(dag, weight='distance', normalized=True)
         nx.set_node_attributes(dag, {n: {'betweenness': round(b, 4)}
                                      for n, b in betweenness.items()})
 

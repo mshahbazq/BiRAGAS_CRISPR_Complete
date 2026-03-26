@@ -31,7 +31,7 @@ class MRValidatorConfig:
     egger_intercept_threshold: float = 0.05
     heterogeneity_threshold: float = 0.05
     min_instruments: int = 3
-    bootstrap_iterations: int = 1000
+    bootstrap_iterations: int = 200  # Optimized: was 1000
     ld_r2_threshold: float = 0.001
     ld_window_kb: int = 10000
     presso_n_simulations: int = 1000
